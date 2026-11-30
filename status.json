@@ -343,5 +343,26 @@
    "layout": "blur",
    "game": ""
   }
+ },
+ "8139eace-8ae1-422e-bc0a-45583d15ddfc": {
+  "state": "uploaded",
+  "video_id": "QZoYoLlWYt8",
+  "url": "https://youtu.be/QZoYoLlWYt8",
+  "scheduled": false,
+  "publish_at": null,
+  "rev": 1,
+  "uploaded_at": "2026-11-30T11:26:04.091172+00:00",
+  "title": "Sourav Joshi Special Party Suit #Shorts",
+  "meta": {
+   "virality": 35,
+   "reason": "Standard outfit showcase without any funny reaction or viral hook moment.",
+   "hook": "SOURAV OUTFIT SHOWCASE",
+   "ai_title": "Sourav's Insane Luxury Car Fleet For Party!",
+   "channel": "Sourav Joshi Vlogs",
+   "source_title": "1st Wedding Anniversary 😍 Celebration VLOG",
+   "topics": [],
+   "layout": "face",
+   "game": ""
+  }
  }
 }
