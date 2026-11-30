@@ -364,5 +364,26 @@
    "layout": "face",
    "game": ""
   }
+ },
+ "b1620621-9af1-45b9-9e49-f0a1e092a434": {
+  "state": "uploaded",
+  "video_id": "tx55ZQo1uro",
+  "url": "https://youtu.be/tx55ZQo1uro",
+  "scheduled": true,
+  "publish_at": "2026-12-01T08:30:00.000Z",
+  "rev": 1,
+  "uploaded_at": "2026-11-30T11:28:27.592301+00:00",
+  "title": "Gamerfleet At Sourav Joshi's Party #Shorts",
+  "meta": {
+   "virality": 85,
+   "reason": "GamerFleet tries singing a Bollywood dance song for the party but forgets the lyrics completely.",
+   "hook": "GAMERFLEET DANCE FAIL",
+   "ai_title": "Sourav And Wife Grand Entry At Anniversary!",
+   "channel": "Sourav Joshi Vlogs",
+   "source_title": "1st Wedding Anniversary 😍 Celebration VLOG",
+   "topics": [],
+   "layout": "blur",
+   "game": ""
+  }
  }
 }
