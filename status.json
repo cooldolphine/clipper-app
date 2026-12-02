@@ -385,5 +385,26 @@
    "layout": "blur",
    "game": ""
   }
+ },
+ "3328f806-309b-48e5-acd8-40e68c6b8286": {
+  "state": "uploaded",
+  "video_id": "6uov5NG43uI",
+  "url": "https://youtu.be/6uov5NG43uI",
+  "scheduled": true,
+  "publish_at": "2026-12-02T10:47:00.000Z",
+  "rev": 1,
+  "uploaded_at": "2026-12-02T04:11:34.325290+00:00",
+  "title": "Escaping The Cops In GTA 6 #Shorts",
+  "meta": {
+   "virality": 82,
+   "reason": "Funny chaotic escape attempt with sudden flashbang reaction.",
+   "hook": "EPIC POLICE ESCAPE FAIL",
+   "ai_title": "Our First Successful Robbery in GTA 6",
+   "channel": "BeastBoyShub",
+   "source_title": "MEETING OUR NEW FRIEND VICKY | GTA 6 Part 8",
+   "topics": [],
+   "layout": "stack",
+   "game": "GTA 6"
+  }
  }
 }
