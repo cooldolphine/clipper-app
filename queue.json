@@ -785,5 +785,50 @@
    "layout": "blur",
    "game": ""
   }
+ },
+ {
+  "id": "3328f806-309b-48e5-acd8-40e68c6b8286",
+  "platform": "youtube",
+  "repo": "cooldolphine/auto-clipper",
+  "run": 39,
+  "file": "9Uu2eRXPjcM_clip_02.mp4",
+  "title": "Escaping The Cops In GTA 6 #Shorts",
+  "description": "BeastBoyShub attempts a daring robbery in GTA 6 and has to pull off a chaotic escape from the police.\n\nWatch the full video: https://youtu.be/9Uu2eRXPjcM?t=2399s\nOriginal video by BeastBoyShub\n\n#GTA6 #beastboyshub #Shorts #Gaming",
+  "tags": [
+   "gta6",
+   "beastboyshub",
+   "gta6gameplay",
+   "funny",
+   "gaming",
+   "shorts",
+   "policechase",
+   "fail",
+   "robbery",
+   "action",
+   "GTA 6",
+   "MEETING",
+   "OUR",
+   "FRIEND",
+   "VICKY",
+   "GTA",
+   "Gameplay",
+   "Funny moments",
+   "Highlights"
+  ],
+  "when": "2026-12-02T10:47:00.000Z",
+  "rev": 1,
+  "created": "2026-12-02T04:11:18.398Z",
+  "source_title": "MEETING OUR NEW FRIEND VICKY | GTA 6 Part 8",
+  "meta": {
+   "virality": 82,
+   "reason": "Funny chaotic escape attempt with sudden flashbang reaction.",
+   "hook": "EPIC POLICE ESCAPE FAIL",
+   "ai_title": "Our First Successful Robbery in GTA 6",
+   "channel": "BeastBoyShub",
+   "source_title": "MEETING OUR NEW FRIEND VICKY | GTA 6 Part 8",
+   "topics": [],
+   "layout": "stack",
+   "game": "GTA 6"
+  }
  }
 ]
