@@ -134,6 +134,28 @@ a{color:var(--accent)}
           <select id="emoji"><option value="on">On</option><option value="off">Off</option></select></div>
       </div>
       <div class="row">
+        <div><label for="gate">AI review + quality bar</label>
+          <select id="gate"><option value="on">On</option><option value="off">Off</option></select></div>
+        <div><label for="minscore">Lowest quality to keep</label><input id="minscore" type="number" min="30" max="90" inputmode="numeric"></div>
+      </div>
+      <div class="row">
+        <div><label for="capacc">Caption accuracy</label>
+          <select id="capacc"><option value="better">Better (slower)</option><option value="standard">Standard</option></select></div>
+        <div><label for="audio">Clean audio</label>
+          <select id="audio"><option value="on">On</option><option value="off">Off</option></select></div>
+      </div>
+      <div class="row">
+        <div><label for="capscript">Hindi captions in</label>
+          <select id="capscript"><option value="keep">Original script</option><option value="roman">Roman letters</option></select></div>
+        <div><label for="english">English subtitles</label>
+          <select id="english"><option value="off">Off</option><option value="on">On screen</option></select></div>
+      </div>
+      <div class="row">
+        <div><label for="comments">Use viewer comments</label>
+          <select id="comments"><option value="on">On</option><option value="off">Off</option></select></div>
+        <div></div>
+      </div>
+      <div class="row">
         <div><label for="broll">Stock B-roll</label>
           <select id="broll"><option value="off">Off</option><option value="auto">Auto</option></select></div>
         <div><label for="transitions">Transitions</label>
@@ -241,7 +263,7 @@ a{color:var(--accent)}
 var KEY="clipdesk.v1";
 var DEFAULTS={owner:"cooldolphine",repo:"auto-clipper",branch:"main",sched:"cooldolphine/clipper-app",token:"",mode:"links",urls:"",
   channels:["https://www.youtube.com/@BeastBoyShub","https://www.youtube.com/@TechnoGamerzOfficial","https://www.youtube.com/@liveinsaan","https://www.youtube.com/@CarryisLive","https://www.youtube.com/@Mythpat"].join("\n"),
-  topics:"",videos:1,num:5,length:40,language:"hi",model:"small",framing:"auto",captions:"karaoke",hook:"auto",height:"1080",ai:"on",broll:"off",transitions:"off",director:"on",punch:"on",cutsilence:"on",emoji:"on",facecam:"auto",lengthmode:"target"};
+  topics:"",videos:1,num:5,length:40,language:"hi",model:"small",framing:"auto",captions:"karaoke",hook:"auto",height:"1080",ai:"on",broll:"off",transitions:"off",director:"on",punch:"on",cutsilence:"on",emoji:"on",facecam:"auto",lengthmode:"target",gate:"on",minscore:60,capacc:"better",audio:"on",capscript:"keep",english:"off",comments:"on"};
 var S=load();
 function load(){try{return Object.assign({},DEFAULTS,JSON.parse(localStorage.getItem(KEY)||"{}"));}catch(e){return Object.assign({},DEFAULTS);}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
@@ -322,7 +344,7 @@ function show(tab){
 document.querySelectorAll("nav button").forEach(function(b){b.addEventListener("click",function(){show(b.dataset.tab);});});
 
 /* ---------- form ---------- */
-var fields=["urls","channels","topics","videos","num","length","language","model","framing","captions","hook","height","ai","broll","transitions","director","punch","cutsilence","emoji","facecam","lengthmode"];
+var fields=["urls","channels","topics","videos","num","length","language","model","framing","captions","hook","height","ai","broll","transitions","director","punch","cutsilence","emoji","facecam","lengthmode","gate","minscore","capacc","audio","capscript","english","comments"];
 function fill(){fields.forEach(function(f){$(f).value=S[f];});setMode(S.mode);
   ["owner","repo","branch","sched","token"].forEach(function(f){$(f).value=S[f];});}
 fields.forEach(function(f){$(f).addEventListener("input",function(){S[f]=$(f).value;save();});});
@@ -334,7 +356,10 @@ $("m-topics").addEventListener("click",function(){setMode("topics");});
 
 $("start").addEventListener("click",async function(){
   var btn=$("start");
-  var inputs={num:String(S.num||5),length:String(S.length||40),language:S.language,model:S.model,framing:S.framing,captions:S.captions,hook:S.hook,height:String(S.height||1080),ai:S.ai,broll:S.broll,transitions:S.transitions,director:S.director,punch:S.punch,cut_silence:S.cutsilence,emoji:S.emoji,facecam:S.facecam,length_mode:S.lengthmode};
+  var inputs={num:String(S.num||5),length:String(S.length||40),language:S.language,model:S.model,framing:S.framing,captions:S.captions,hook:S.hook,height:String(S.height||1080),ai:S.ai,broll:S.broll,transitions:S.transitions,director:S.director,punch:S.punch,cut_silence:S.cutsilence,emoji:S.emoji,facecam:S.facecam,length_mode:S.lengthmode,
+    more:["review="+S.gate,"quality_gate="+S.gate,"min_score="+(parseInt(S.minscore,10)||60),
+      "caption_model="+(S.capacc==="better"?"medium":"off"),"caption_fix="+(S.capacc==="better"?"on":"off"),
+      "caption_script="+S.capscript,"english="+S.english,"audio="+S.audio,"comments="+S.comments].join(" ")};
   if(S.mode==="links"){
     var urls=S.urls.split(/[\s,]+/).filter(Boolean);
     if(!urls.length) return toast("Paste at least one video link.");
@@ -436,7 +461,9 @@ async function openClips(run){
       var m=meta[a.name]||{},key=run.run_number+"/"+a.name,dur=m.source_duration;
       clipIndex[key]={run:run.run_number,file:a.name,meta:m};
       var eds=m.edits?[m.edits.cuts?m.edits.cuts+" silent gap"+(m.edits.cuts>1?"s":"")+" cut":"",m.edits.slowmo?"slow motion":"",m.edits.zoom?"zoom":"",m.edits.emoji?m.edits.emoji+" emoji":"",m.edits.highlighted?m.edits.highlighted+" highlighted words":""].filter(Boolean).join(" · "):"";
-      var vir=(m.length?'<div class="meta">'+Math.round(m.length)+' s'+(m.game?' · '+esc(m.game):'')+(eds?' · '+esc(eds):'')+'</div>':'')+(m.virality!=null?'<div class="meta"><b>Virality '+m.virality+'</b>'+(m.reason?' · '+esc(m.reason):'')+'</div>'+(m.visual?'<div class="meta">On screen: '+esc(m.visual)+'</div>':''):'');
+      var vir=(m.length?'<div class="meta">'+Math.round(m.length)+' s'+(m.game?' · '+esc(m.game):'')+(eds?' · '+esc(eds):'')+'</div>':'')+(m.virality!=null?'<div class="meta"><b>Virality '+m.virality+'</b>'+(m.reason?' · '+esc(m.reason):'')+'</div>'+(m.visual?'<div class="meta">On screen: '+esc(m.visual)+'</div>':''):'')+
+        (m.quality?'<div class="meta"><b>Quality '+m.quality.overall+'</b> · '+esc(m.quality.verdict)+(m.quality.fixed?' · trimmed':'')+(m.quality.below_bar?' · <b>below your quality bar</b>':'')+((m.quality.issues||[]).length?' · '+esc(m.quality.issues.join("; ")):'')+'</div>':'')+
+        (m.captions&&m.captions.english?'<div class="meta">English subtitles on screen</div>':'');
       var strip=dur?'<div class="strip" aria-hidden="true"><i style="left:'+(m.start/dur*100).toFixed(2)+'%;width:'+(((m.end-m.start)/dur)*100).toFixed(2)+'%"></i></div>':'';
       return '<div class="panel run" data-url="'+esc(a.browser_download_url)+'" data-name="'+esc(a.name)+'" data-key="'+esc(key)+'">'+
         '<div class="name">'+esc(m.source_title||a.name)+'</div>'+
