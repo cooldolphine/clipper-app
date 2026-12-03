@@ -406,5 +406,26 @@
    "layout": "stack",
    "game": "GTA 6"
   }
+ },
+ "6f0e47b7-a9fc-4953-9e74-d311b8b8c90e": {
+  "state": "uploaded",
+  "video_id": "Y3uAuXPZ7Ts",
+  "url": "https://youtu.be/Y3uAuXPZ7Ts",
+  "scheduled": true,
+  "publish_at": "2026-12-03T10:30:00.000Z",
+  "rev": 1,
+  "uploaded_at": "2026-12-03T06:05:57.062951+00:00",
+  "title": "Epic car singing fail with the family #Shorts",
+  "meta": {
+   "virality": 92,
+   "reason": "Hilarious car singing session with funny reactions and playful banter.",
+   "hook": "EPIC CAR SINGING FAIL",
+   "ai_title": "Fun Car Ride Antics With The Crew! Shorts",
+   "channel": "LitFleet",
+   "source_title": "I SURPRISED MY SISTER WITH A SECRET BIRTHDAY PARTY 😍",
+   "topics": [],
+   "layout": "blur",
+   "game": ""
+  }
  }
 }
