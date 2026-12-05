@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-05T12:26:33.488395+00:00",
+ "updated_at": "2026-12-05T20:48:51.941406+00:00",
  "videos": [
   {
    "video_id": "yUSGb96OQEE",
@@ -16,10 +16,10 @@
     "game": ""
    },
    "published_at": "2026-12-04T11:47:00.000Z",
-   "views": 4,
+   "views": 6,
    "likes": 0,
    "comments": 0,
-   "checked_at": "2026-12-05T12:26:33.488320+00:00"
+   "checked_at": "2026-12-05T20:48:51.941322+00:00"
   },
   {
    "video_id": "Y3uAuXPZ7Ts",
@@ -39,7 +39,7 @@
    "views": 6,
    "likes": 1,
    "comments": 0,
-   "checked_at": "2026-12-05T12:26:33.488338+00:00"
+   "checked_at": "2026-12-05T20:48:51.941339+00:00"
   },
   {
    "video_id": "6uov5NG43uI",
@@ -59,7 +59,7 @@
    "views": 15,
    "likes": 3,
    "comments": 0,
-   "checked_at": "2026-12-05T12:26:33.488342+00:00"
+   "checked_at": "2026-12-05T20:48:51.941343+00:00"
   },
   {
    "video_id": "tx55ZQo1uro",
@@ -79,7 +79,7 @@
    "views": 11,
    "likes": 2,
    "comments": 0,
-   "checked_at": "2026-12-05T12:26:33.488344+00:00"
+   "checked_at": "2026-12-05T20:48:51.941347+00:00"
   },
   {
    "video_id": "QZoYoLlWYt8",
@@ -99,7 +99,7 @@
    "views": 34,
    "likes": 3,
    "comments": 0,
-   "checked_at": "2026-12-05T12:26:33.488347+00:00"
+   "checked_at": "2026-12-05T20:48:51.941351+00:00"
   },
   {
    "video_id": "G_FhA8twhAY",
@@ -116,10 +116,10 @@
     "game": ""
    },
    "published_at": "2026-11-30T05:20:56.165269+00:00",
-   "views": 89,
+   "views": 97,
    "likes": 2,
    "comments": 0,
-   "checked_at": "2026-12-05T12:26:33.488349+00:00"
+   "checked_at": "2026-12-05T20:48:51.941354+00:00"
   },
   {
    "video_id": "6_Y3Aur38gM",
@@ -139,7 +139,7 @@
    "views": 961,
    "likes": 27,
    "comments": 0,
-   "checked_at": "2026-12-05T12:26:33.488352+00:00"
+   "checked_at": "2026-12-05T20:48:51.941358+00:00"
   },
   {
    "video_id": "GMQcEnhFWbA",
@@ -159,7 +159,7 @@
    "views": 1384,
    "likes": 15,
    "comments": 0,
-   "checked_at": "2026-12-05T12:26:33.488355+00:00"
+   "checked_at": "2026-12-05T20:48:51.941361+00:00"
   },
   {
    "video_id": "TsMwaQ3LS2o",
@@ -179,7 +179,7 @@
    "views": 1289,
    "likes": 27,
    "comments": 0,
-   "checked_at": "2026-12-05T12:26:33.488357+00:00"
+   "checked_at": "2026-12-05T20:48:51.941363+00:00"
   },
   {
    "video_id": "18Agfvj4rNs",
@@ -199,7 +199,7 @@
    "views": 2844,
    "likes": 69,
    "comments": 0,
-   "checked_at": "2026-12-05T12:26:33.488359+00:00"
+   "checked_at": "2026-12-05T20:48:51.941365+00:00"
   },
   {
    "video_id": "cKfty_kAeNs",
@@ -216,10 +216,10 @@
     "game": ""
    },
    "published_at": "2026-11-28T05:00:00.000Z",
-   "views": 1431,
+   "views": 1432,
    "likes": 38,
    "comments": 0,
-   "checked_at": "2026-12-05T12:26:33.488362+00:00"
+   "checked_at": "2026-12-05T20:48:51.941369+00:00"
   },
   {
    "video_id": "D0ZNRreYpyE",
@@ -239,7 +239,7 @@
    "views": 2545,
    "likes": 44,
    "comments": 0,
-   "checked_at": "2026-12-05T12:26:33.488364+00:00"
+   "checked_at": "2026-12-05T20:48:51.941371+00:00"
   },
   {
    "video_id": "9B9JnjUM_6U",
@@ -259,7 +259,7 @@
    "views": 1660,
    "likes": 25,
    "comments": 0,
-   "checked_at": "2026-12-05T12:26:33.488366+00:00"
+   "checked_at": "2026-12-05T20:48:51.941373+00:00"
   },
   {
    "video_id": "fUyugQ4VbnQ",
@@ -279,7 +279,7 @@
    "views": 1296,
    "likes": 10,
    "comments": 0,
-   "checked_at": "2026-12-05T12:26:33.488368+00:00"
+   "checked_at": "2026-12-05T20:48:51.941375+00:00"
   },
   {
    "video_id": "-YRIgG4VgWk",
@@ -299,7 +299,7 @@
    "views": 450,
    "likes": 8,
    "comments": 0,
-   "checked_at": "2026-12-05T12:26:33.488370+00:00"
+   "checked_at": "2026-12-05T20:48:51.941378+00:00"
   },
   {
    "video_id": "HfwUzI3rPq4",
@@ -318,7 +318,7 @@
    "views": 476,
    "likes": 6,
    "comments": 0,
-   "checked_at": "2026-12-05T12:26:33.488372+00:00"
+   "checked_at": "2026-12-05T20:48:51.941380+00:00"
   },
   {
    "video_id": "Cf7moQvcrmE",
@@ -337,7 +337,7 @@
    "views": 2464,
    "likes": 59,
    "comments": 0,
-   "checked_at": "2026-12-05T12:26:33.488374+00:00"
+   "checked_at": "2026-12-05T20:48:51.941382+00:00"
   },
   {
    "video_id": "P5j761vPde8",
@@ -356,7 +356,7 @@
    "views": 2928,
    "likes": 65,
    "comments": 0,
-   "checked_at": "2026-12-05T12:26:33.488376+00:00"
+   "checked_at": "2026-12-05T20:48:51.941385+00:00"
   },
   {
    "video_id": "De8UVn-8maM",
@@ -375,7 +375,7 @@
    "views": 34,
    "likes": 4,
    "comments": 0,
-   "checked_at": "2026-12-05T12:26:33.488378+00:00"
+   "checked_at": "2026-12-05T20:48:51.941387+00:00"
   },
   {
    "video_id": "AO21yzdt8qs",
@@ -394,7 +394,7 @@
    "views": 1174,
    "likes": 14,
    "comments": 0,
-   "checked_at": "2026-12-05T12:26:33.488380+00:00"
+   "checked_at": "2026-12-05T20:48:51.941390+00:00"
   },
   {
    "video_id": "K7v7ZAUsuNM",
@@ -408,7 +408,7 @@
    "views": 15,
    "likes": 3,
    "comments": 0,
-   "checked_at": "2026-12-05T12:26:33.488382+00:00"
+   "checked_at": "2026-12-05T20:48:51.941392+00:00"
   },
   {
    "video_id": "eGsqoKpZTNI",
