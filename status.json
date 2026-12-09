@@ -448,5 +448,26 @@
    "layout": "blur",
    "game": ""
   }
+ },
+ "37b53953-8f03-4293-9091-d3bb67d70136": {
+  "state": "uploaded",
+  "video_id": "uYyHQ_DzvCI",
+  "url": "https://youtu.be/uYyHQ_DzvCI",
+  "scheduled": true,
+  "publish_at": "2026-12-09T10:30:00.000Z",
+  "rev": 1,
+  "uploaded_at": "2026-12-09T03:43:13.058200+00:00",
+  "title": "Mom Cooks Special #Shorts",
+  "meta": {
+   "virality": 25,
+   "reason": "Cooking preparation and cartoon references lack punchline delivery for shorts.",
+   "hook": "BREAKFAST PREP TIME",
+   "ai_title": "Cooking Delicious Paneer Snacks In The Kitchen",
+   "channel": "Dimple Malhan Vlogs",
+   "source_title": "Ice cream machine ate hi kharab ho gai 😭",
+   "topics": [],
+   "layout": "blur",
+   "game": ""
+  }
  }
 }
