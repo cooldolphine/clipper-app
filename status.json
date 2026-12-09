@@ -469,5 +469,26 @@
    "layout": "blur",
    "game": ""
   }
+ },
+ "2a66396d-4f67-439f-b3ad-d16c6636f96e": {
+  "state": "uploaded",
+  "video_id": "sAn5QUi1Oak",
+  "url": "https://youtu.be/sAn5QUi1Oak",
+  "scheduled": true,
+  "publish_at": "2026-12-10T01:30:00.000Z",
+  "rev": 1,
+  "uploaded_at": "2026-12-09T03:44:23.443453+00:00",
+  "title": "Gym Cancelled For Bhature #Shorts",
+  "meta": {
+   "virality": 88,
+   "reason": "Hilarious sudden gym cancellation for bhature, classic relatable lazy morning banter.",
+   "hook": "GYM CANCELLED FOR BHATURE!",
+   "ai_title": "Morning Bedtime Banter With The Family",
+   "channel": "Dimple Malhan Vlogs",
+   "source_title": "Ice cream machine ate hi kharab ho gai 😭",
+   "topics": [],
+   "layout": "blur",
+   "game": ""
+  }
  }
 }
