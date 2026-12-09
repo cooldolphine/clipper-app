@@ -973,5 +973,53 @@
    "layout": "blur",
    "game": ""
   }
+ },
+ {
+  "id": "2a66396d-4f67-439f-b3ad-d16c6636f96e",
+  "platform": "youtube",
+  "repo": "cooldolphine/auto-clipper",
+  "run": 44,
+  "file": "Qt_1ddi78WA_clip_02.mp4",
+  "title": "Gym Cancelled For Bhature #Shorts",
+  "description": "A hilarious morning bedroom conversation where a gym plan is instantly cancelled in favor of eating bhature.\n\nWatch the full video: https://youtu.be/Qt_1ddi78WA?t=215s\nOriginal video by Dimple Malhan Vlogs\n\n#gym #fail #Shorts #Gaming",
+  "tags": [
+   "gym",
+   "fail",
+   "bhature",
+   "funny",
+   "morning",
+   "bed",
+   "relatable",
+   "comedy",
+   "vlog",
+   "brother",
+   "Ice",
+   "cream",
+   "machine",
+   "ate",
+   "kharab",
+   "gai",
+   "Dimple Malhan Vlogs",
+   "Shorts",
+   "Gaming",
+   "Gameplay",
+   "Funny moments",
+   "Highlights"
+  ],
+  "when": "2026-12-10T01:30:00.000Z",
+  "rev": 1,
+  "created": "2026-12-09T03:44:03.062Z",
+  "source_title": "Ice cream machine ate hi kharab ho gai 😭",
+  "meta": {
+   "virality": 88,
+   "reason": "Hilarious sudden gym cancellation for bhature, classic relatable lazy morning banter.",
+   "hook": "GYM CANCELLED FOR BHATURE!",
+   "ai_title": "Morning Bedtime Banter With The Family",
+   "channel": "Dimple Malhan Vlogs",
+   "source_title": "Ice cream machine ate hi kharab ho gai 😭",
+   "topics": [],
+   "layout": "blur",
+   "game": ""
+  }
  }
 ]
