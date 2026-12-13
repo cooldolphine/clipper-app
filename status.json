@@ -532,5 +532,26 @@
    "layout": "blur",
    "game": ""
   }
+ },
+ "1fd5b597-826c-4e74-9eb8-6e6a837ecba4": {
+  "state": "uploaded",
+  "video_id": "RAsSMHnVKzk",
+  "url": "https://youtu.be/RAsSMHnVKzk",
+  "scheduled": true,
+  "publish_at": "2026-12-15T01:00:00.000Z",
+  "rev": 1,
+  "uploaded_at": "2026-12-13T19:25:33.372530+00:00",
+  "title": "Nischay's 8th grade secret exposed by teacher! #Shorts",
+  "meta": {
+   "virality": 91,
+   "reason": "Nischay recalls a teacher exposing his 8th grade school secret to his parents.",
+   "hook": "NISCHAY SECRET EXPOSED",
+   "ai_title": "Funniest Family Bedtime Moments",
+   "channel": "Dimple Malhan Vlogs",
+   "source_title": "We went Abhishek’s school after 12 years and met with all the teachers",
+   "topics": [],
+   "layout": "blur",
+   "game": ""
+  }
  }
 }
