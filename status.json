@@ -490,5 +490,26 @@
    "layout": "blur",
    "game": ""
   }
+ },
+ "1984b27f-9133-47f1-a9b8-91703d5f0aa9": {
+  "state": "uploaded",
+  "video_id": "cStNZMnTzHc",
+  "url": "https://youtu.be/cStNZMnTzHc",
+  "scheduled": true,
+  "publish_at": "2026-12-14T00:30:00.000Z",
+  "rev": 1,
+  "uploaded_at": "2026-12-13T19:23:10.369103+00:00",
+  "title": "Teacher Remembers School Days #Shorts",
+  "meta": {
+   "virality": 40,
+   "reason": "Cute teacher memory interview, but clip 2 contains a much funnier direct roast.",
+   "hook": "SCHOOL TEACHER RECOLLECTION",
+   "ai_title": "Teacher's Emotional Reaction To Abhishek",
+   "channel": "Dimple Malhan Vlogs",
+   "source_title": "We went Abhishek’s school after 12 years and met with all the teachers",
+   "topics": [],
+   "layout": "blur",
+   "game": ""
+  }
  }
 }
