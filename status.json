@@ -553,5 +553,11 @@
    "layout": "blur",
    "game": ""
   }
+ },
+ "fc2e61a8-7c4b-45ce-81d6-a359212942e0": {
+  "state": "failed",
+  "error": "401 Client Error: Unauthorized for url: https://api.github.com/repos/cooldolphine/auto-clipper/releases/tags/run-46",
+  "rev": 1,
+  "attempts": 1
  }
 }
