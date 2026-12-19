@@ -557,8 +557,8 @@
  "fc2e61a8-7c4b-45ce-81d6-a359212942e0": {
   "state": "failed",
   "error": "401 Client Error: Unauthorized for url: https://api.github.com/repos/cooldolphine/auto-clipper/releases/tags/run-46",
-  "rev": 2,
-  "attempts": 2
+  "rev": 3,
+  "attempts": 1
  },
  "6b442c5f-3b9b-4c94-b3df-cbf9ea359be2": {
   "state": "failed",
