@@ -1,0 +1,124 @@
+// Loads the real main.js against a tiny fake browser and a scripted GitHub, and walks the main journeys:
+// open each tab, review a run, approve a clip, schedule it, start a run from the Create screen.
+import test from "node:test";
+import assert from "node:assert/strict";
+
+const els = {};
+const mk = (id) => ({ id, innerHTML: "", textContent: "", hidden: false, dataset: {}, _l: {}, child: null, scrollTop: 0,
+  addEventListener(t, f) { (this._l[t] = this._l[t] || []).push(f); }, fire(t, e) { (this._l[t] || []).forEach((f) => f(e)); },
+  replaceChildren(c) { this.child = c; }, querySelector: () => mk("q"), querySelectorAll: () => [], setAttribute() {}, getAttribute: () => null,
+  classList: { toggle() {}, add() {} }, focus() {}, set onclick(f) { this._onclick = f; } });
+const navButtons = ["create", "runs", "review", "posts", "setup"].map((t) => ({ ...mk("nav-" + t), dataset: { tab: t }, setAttribute() {} }));
+const doc = { getElementById: (id) => (els[id] = els[id] || mk(id)), createElement: () => mk("div"), querySelectorAll: () => navButtons, addEventListener() {} };
+
+const store = {};
+globalThis.localStorage = { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; } };
+globalThis.document = doc;
+globalThis.window = { scrollTo() {} };
+globalThis.confirm = () => true;
+globalThis.location = { reload() {} };
+globalThis.setInterval = () => 0;
+store["clipdesk.v2"] = JSON.stringify({ version: 2, owner: "me", repo: "auto-clipper", branch: "main", sched: "me/clipper-app", token: "TOKEN", lockMinutes: 15,
+  profile: { language: "hi", clips: 3, preset: "auto", length: { mode: "auto", seconds: 58 }, captionScript: "keep", english: "off", slotTimes: ["18:00", "21:00"], channels: [], approvedSources: [], approval: "review" },
+  create: { mode: "links", urls: "https://youtu.be/aaaaaaaaaaa", topics: "", videos: 1 }, advanced: {}, history: [20, 30, 25], rejected: {}, approved: {} });
+
+const b64 = (o) => Buffer.from(JSON.stringify(o)).toString("base64");
+const clips = [
+  { file: "a_clip_01.mp4", length: 40, start: 100, end: 140, source_duration: 3600, source: "https://youtu.be/aaaaaaaaaaa", source_title: "GTA stream", channel: "C", ai_titles: ["Weak one"], quality: { overall: 62, verdict: "post", why: "Okay", issues: [] }, recipe: { source: "https://youtu.be/aaaaaaaaaaa", start: 100, end: 140 } },
+  { file: "a_clip_02.mp4", length: 55, start: 900, end: 955, source_duration: 3600, source: "https://youtu.be/aaaaaaaaaaa", source_title: "GTA stream", channel: "C", ai_titles: ["Best one"], quality: { overall: 91, verdict: "post", why: "Strong reaction in the first 2 seconds", issues: [] }, caption_lines: [{ t0: 0, t1: 2, text: "arre bhai" }], recipe: { source: "https://youtu.be/aaaaaaaaaaa", start: 900, end: 955 } },
+];
+const calls = [];
+const json = (status, body) => ({ status, ok: status >= 200 && status < 300, json: async () => body });
+globalThis.fetch = async (url, opt = {}) => {
+  const body = opt.body ? JSON.parse(opt.body) : null;
+  calls.push({ url, method: opt.method || "GET", body });
+  if (/workflows\/clip\.yml\/runs/.test(url)) return json(200, { workflow_runs: [
+    { id: 11, run_number: 5, status: "in_progress", created_at: new Date().toISOString(), updated_at: new Date().toISOString(), display_title: "Clip: from the app", head_sha: "abc" },
+    { id: 12, run_number: 4, status: "completed", conclusion: "success", created_at: new Date(Date.now() - 36e5).toISOString(), updated_at: new Date().toISOString(), display_title: "Clip: https://youtu.be/aaaaaaaaaaa", head_sha: "def" }] });
+  if (/\/commits\/abc\/status/.test(url)) return json(200, { statuses: [{ context: "progress-11", description: "45|Transcribing 40%" }] });
+  if (/\/releases\/tags\/run-4/.test(url)) return json(200, { body: JSON.stringify(clips), assets: clips.map((c) => ({ name: c.file, browser_download_url: "https://github.com/me/auto-clipper/releases/download/run-4/" + c.file })) });
+  if (/\/dispatches/.test(url)) return json(204, null);
+  if (opt.method === "PUT") return json(200, {});
+  if (/\/contents\//.test(url)) return json(404, {});
+  return json(404, {});
+};
+const flush = () => new Promise((r) => setTimeout(r, 15));
+const view = () => els.view.child.innerHTML;
+const press = (root, props) => root.fire("click", { target: { closest(sel) { return sel.startsWith("button") ? this : null; }, ...props } });
+// a button inside a card: the button's own closest() finds the card
+const pressIn = (root, act, parent) => root.fire("click", { target: { closest: (sel) => (sel.startsWith("button") ? { dataset: { act }, closest: () => parent } : null) } });
+
+await import("../js/main.js");
+
+test("it opens on Create (a key is saved) and every tab renders", async () => {
+  await flush();
+  assert.match(view(), /Create clips/);
+  for (const [tab, text] of [["runs", /Run 5/], ["review", /Choose a run/], ["posts", /Safety/], ["setup", /Connection/], ["create", /Create clips/]]) {
+    navButtons.find((b) => b.dataset.tab === tab).fire("click", {});
+    await flush();
+    assert.match(view(), text, tab);
+  }
+});
+
+test("Runs shows the working run with its steps and the finished one", async () => {
+  navButtons[1].fire("click", {}); await flush();
+  assert.match(view(), /Transcribing|Finding strong moments/); assert.match(view(), /Review clips/); assert.match(view(), /Usually about 25 min/);
+});
+
+test("Reviewing a run ranks the clips, approving and scheduling writes the queue", async () => {
+  navButtons[1].fire("click", {}); await flush();
+  const runsRoot = els.view.child;
+  pressIn(runsRoot, "review", { dataset: { run: "12", tag: "run-4" } });
+  await flush();
+  let h = view();
+  assert.ok(h.indexOf("Best one") > 0 && h.indexOf("Best one") < h.indexOf("Weak one"));
+  const rroot = els.view.child;
+  const card = { dataset: { i: "1" } };
+  pressIn(rroot, "approve", card);
+  await flush();
+  assert.match(view(), /Schedule 1 approved clip/);
+  pressIn(els.view.child, "batch", null);
+  await flush();
+  assert.match(els.sheet.innerHTML, /Schedule 1 clip/);
+  assert.match(els.sheet.innerHTML, /Best one #Shorts/);
+  // save from the sheet
+  const fields = { title: { value: "Best one #Shorts" }, when: { value: "2026-12-05T18:00" }, description: { value: "d" }, tags: { value: "GTA 6, funny" } };
+  const sec = { querySelector: (sel) => fields[/data-f="(\w+)"/.exec(sel)[1]] };
+  els.sheet.querySelectorAll = (sel) => (sel.startsWith("section[data-i]") ? [sec] : []);
+  els.sheet.fire("click", { target: { closest: (sel) => (sel.includes("save") ? {} : null) } });
+  await flush(); await flush();
+  const put = calls.find((c) => c.method === "PUT" && /queue\.json/.test(c.url));
+  assert.ok(put, "queue.json was written");
+  const written = JSON.parse(Buffer.from(put.body.content, "base64").toString());
+  assert.equal(written.schema_version, 2);
+  const it = written.items[0];
+  assert.deepEqual([it.platform, it.repo, it.run, it.file, it.title, it.rev], ["youtube", "me/auto-clipper", 4, "a_clip_02.mp4", "Best one #Shorts", 1]);
+  assert.deepEqual(it.tags, ["GTA 6", "funny"]);
+  assert.equal(it.when, new Date("2026-12-05T18:00").toISOString());
+  assert.ok(calls.some((c) => /workflows\/publish\.yml\/dispatches/.test(c.url)));    // the scheduler was kicked
+  assert.match(view(), /Scheduled ✓/);
+});
+
+test("Create starts a run with a valid manifest", async () => {
+  navButtons[0].fire("click", {}); await flush();
+  press(els.view.child, { id: "create", parentElement: {}, dataset: {}, set disabled(v) {} });
+  await flush();
+  const d = calls.find((c) => /workflows\/clip\.yml\/dispatches/.test(c.url));
+  assert.ok(d);
+  const m = JSON.parse(d.body.inputs.manifest);
+  assert.deepEqual([m.schema_version, m.mode, m.profile, m.output.language, m.output.clips], [2, "create", "auto", "hi", 3]);
+  assert.deepEqual(m.source.urls, ["https://youtu.be/aaaaaaaaaaa"]);
+  assert.equal(d.body.inputs.urls, "https://youtu.be/aaaaaaaaaaa");
+  assert.match(els.toast.textContent, /Started/);
+});
+
+test("an invalid input is explained instead of sent", async () => {
+  navButtons[0].fire("click", {}); await flush();
+  const before = calls.filter((c) => /clip\.yml\/dispatches/.test(c.url)).length;
+  const root = els.view.child;
+  root.fire("input", { target: { id: "urls", value: "not a link" } });
+  press(root, { id: "create", parentElement: {}, dataset: {}, set disabled(v) {} });
+  await flush();
+  assert.equal(calls.filter((c) => /clip\.yml\/dispatches/.test(c.url)).length, before);
+  assert.match(els.toast.textContent, /video link/i);
+});

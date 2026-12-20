@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob: https://github.com https://*.githubusercontent.com; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#0E1524">
+<meta name="color-scheme" content="light dark">
+<title>Clip Desk</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="view" aria-live="polite"></main>
+<nav id="nav" aria-label="Main">
+  <button data-tab="create">Create</button>
+  <button data-tab="runs">Runs</button>
+  <button data-tab="review">Review</button>
+  <button data-tab="posts">Posts</button>
+  <button data-tab="setup">Setup</button>
+</nav>
+<div id="sheet" class="sheet" hidden></div>
+<div id="toast" role="status" hidden></div>
+<div id="lock" hidden></div>
+<noscript><main><h1>Clip Desk</h1><p>This app needs JavaScript.</p></main></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
