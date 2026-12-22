@@ -1,4 +1,12 @@
 {
  "schema_version": 2,
- "items": {}
+ "items": {
+  "422bd72b-60e4-4560-838e-57b6e538c21b": {
+   "state": "uploading",
+   "started_at": "2026-12-22T16:45:16.163905+00:00",
+   "rev": 1,
+   "attempts": 1,
+   "idem": "038a4fc32836fd72"
+  }
+ }
 }
