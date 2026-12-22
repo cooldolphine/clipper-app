@@ -2,10 +2,43 @@
  "schema_version": 2,
  "items": {
   "422bd72b-60e4-4560-838e-57b6e538c21b": {
-   "state": "uploading",
-   "started_at": "2026-12-22T16:58:20.007667+00:00",
+   "state": "uploaded",
+   "video_id": "mHQZFtMp1X8",
+   "url": "https://youtu.be/mHQZFtMp1X8",
+   "scheduled": false,
+   "publish_at": null,
    "rev": 1,
-   "attempts": 2,
+   "uploaded_at": "2026-12-22T16:58:26.885935+00:00",
+   "title": "Which Maggi Is Best? #Shorts",
+   "meta": {
+    "source_title": "New Defender Aagyi 😍",
+    "channel": "Sourav Joshi Vlogs",
+    "source": "https://youtu.be/kmrNFi6HDEA",
+    "start": 564.9,
+    "topics": [],
+    "game": "",
+    "ai_title": "Looking for Maggi during the Bigg Boss finale",
+    "ai_titles": [
+     "Which Maggi Is Best?",
+     "Aata Maggi Confusion",
+     "Maggi Debate With Family",
+     "Funny Maggi Argument",
+     "Late Night Maggi"
+    ],
+    "ai_description": "Sourav Joshi gets confused trying to figure out which Maggi noodles to make at night.",
+    "ai_tags": [
+     "Maggi",
+     "Sourav Joshi",
+     "Funny",
+     "Vlog",
+     "Food",
+     "Night Routine",
+     "Family",
+     "Comedy",
+     "Relatable",
+     "Snacks"
+    ]
+   },
    "idem": "038a4fc32836fd72"
   }
  }
