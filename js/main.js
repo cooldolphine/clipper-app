@@ -223,7 +223,14 @@ const actions = {
 async function clipBlob(i) {
   const clip = data.review.clips[i], asset = data.review.assets[clip.file];
   if (!asset) throw new AppError("This clip's file is no longer in the release.");
-  if (!data.blobs[clip.file]) data.blobs[clip.file] = URL.createObjectURL(await api.assetBlob(asset.id));
+  if (!data.blobs[clip.file]) {
+    const blob = await api.previewBlob(data.review.tag, clip.file);
+    if (!blob) {
+      await api.makePreviews(data.review.tag);
+      throw new AppError("Making previews now. Tap Play again in a few minutes.");
+    }
+    data.blobs[clip.file] = URL.createObjectURL(blob);
+  }
   return data.blobs[clip.file];
 }
 
