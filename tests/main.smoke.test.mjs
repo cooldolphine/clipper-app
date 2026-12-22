@@ -41,6 +41,7 @@ globalThis.fetch = async (url, opt = {}) => {
   if (/workflows\/publish\.yml\/runs/.test(url)) return json(200, { workflow_runs: [{ status: "completed", conclusion: "failure", created_at: new Date().toISOString(), html_url: "https://github.com/me/clipper-app/actions/runs/288" }] });
   if (/\/dispatches/.test(url)) return json(204, null);
   if (opt.method === "PUT") return json(200, {});
+  if (/\/contents\/run-4\//.test(url)) return { status: 200, ok: true, arrayBuffer: async () => new TextEncoder().encode("clip-bytes").buffer };
   if (/\/contents\//.test(url)) return json(404, {});
   return json(404, {});
 };
@@ -108,7 +109,7 @@ test("a clip plays from a downloaded file, which also works for a private repo",
   const card = { dataset: { i: "1" }, querySelector: () => player };
   pressIn(root, "play", card);
   await flush(); await flush();
-  assert.ok(calls.some((c) => /\/releases\/assets\/101$/.test(c.url)), "the file was fetched through the API with the key");
+  assert.ok(calls.some((c) => /\/contents\/run-4\/a_clip_02\.mp4\?ref=previews$/.test(c.url)), "the preview was fetched through the contents API");
   assert.match(player.innerHTML, /<video controls autoplay playsinline src="blob:/);
 });
 
