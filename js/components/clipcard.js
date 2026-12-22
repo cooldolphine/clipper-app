@@ -26,6 +26,6 @@ export function clipCardHtml(clip, i, { blob, hasAsset, approved, scheduled }) {
     ${strip}${issues}
     <div class="actions">${scheduled ? `<button class="small" disabled>Scheduled ✓</button>` : `<button class="small" data-act="approve" aria-pressed="${approved}">${approved ? "Approved ✓" : "Approve"}</button>`}
       <button class="small" data-act="improve">Improve</button><button class="small danger" data-act="reject">Reject</button>
-      ${hasAsset ? `<button class="small" data-act="save">Save</button>` : ""}</div>
+      ${hasAsset ? `<button class="small" data-act="save">Save preview</button>` : ""}</div>
   </article>`;
 }
