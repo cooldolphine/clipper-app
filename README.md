@@ -72,11 +72,10 @@ clipper-app/
 ├── publish.py                 # uploads queued clips
 ├── stats.py                   # performance collector
 ├── get_youtube_token.py       # optional helper to make the refresh token
-├── queue.json, status.json, control.json, performance.json
 └── README.md
 ```
 
-If you also uploaded a `publish.yml` at the top level, delete it; only `.github/workflows/publish.yml` is used.
+If you also uploaded a `publish.yml` at the top level, delete it; only `.github/workflows/publish.yml` is used. The data files (`queue.json`, `status.json`, `control.json`, `performance.json`, `archive.json`) are **created automatically** the first time they are needed; you do not upload them.
 
 ---
 
@@ -94,6 +93,7 @@ If you also uploaded a `publish.yml` at the top level, delete it; only `.github/
 |---|---|---|
 | Actions | Read and write | Start and cancel runs, trigger the scheduler |
 | Contents | **Read and write** | Read clips from releases; write `queue.json` and `control.json` |
+| Commit statuses | **Read** | Live progress in the Runs tab (without it the app shows only which step the job is on) |
 
 Set an expiry and note the date. Paste the key in **Setup**.
 
@@ -209,15 +209,16 @@ The node tests cover: manifest rules, queue formats and free slots, progress ste
 | Post stays *Waiting to upload* | Check the **Pause** switch and the daily limit; tap **Upload now**; read the "Publish scheduled clips" run in the Actions tab. |
 | `Release run-N was not found` | Older than the 10 newest runs. Clip it again. |
 | A run does not start | The app tells you which setting is invalid. Make sure both repos are updated together (the workflow inputs changed). |
-| A clip will not play | **Play** streams from the release link, which works best when the clipper repo is public. With a private repo use **Save** (opens while you are signed in to GitHub) or open the release on GitHub. |
-| No progress shown | `auto-clipper`'s workflow needs `statuses: write` (present in the current `clip.yml`). |
+| A clip will not play | Tap **Play preview**: the app downloads the clip with your key and plays it from memory, so private repos work. If it says "Not found" or "blocked", the key must be able to read the clipper repo (Contents: Read). **Save** downloads the file the same way. |
+| Runs shows "Live progress is unavailable" | Add the permission **Commit statuses: Read** to your key (GitHub → Settings → Developer settings → Fine-grained tokens → your key → Edit). Setup → *Save and test* says "Live progress: OK" when it works. Also `auto-clipper`'s workflow needs `statuses: write` (present in the current `clip.yml`). |
+| Posts shows "The scheduler failed on its last run" | Open its log and read the red line. A past cause: `Error: No file ... matched requirements.txt` from a `cache: pip` line in `publish.yml`; remove that line (the current file has none). Uploads only happen when that run is green. |
 | Times are off | Times use your phone's clock and time zone. |
 
 ---
 
 ## Updating
 
-Replace the app files (`index.html`, `styles.css`, `js/`, `package.json`, `tests/`), `publish.py`, `stats.py`, `.github/`, `privacy.html` and `README.md`. **Keep your existing `queue.json`, `status.json`, `performance.json`**: they are converted to the new format automatically (do not overwrite them with the empty examples). `control.json` is created by the app when you first save a safety setting, or you can add the example. Then close and reopen the app. Your old settings are migrated: anything you had customised becomes the **Custom** preset. Update `auto-clipper` at the same time.
+Replace the app files (`index.html`, `styles.css`, `js/`, `package.json`, `tests/`), `publish.py`, `stats.py`, `.github/`, `privacy.html` and `README.md`. **Your existing `queue.json`, `status.json`, `performance.json`**: the update zip does not contain data files, so nothing is overwritten, and old formats are converted automatically. `control.json` is created by the app when you first save a safety setting. Then close and reopen the app. Your old settings are migrated: anything you had customised becomes the **Custom** preset. Update `auto-clipper` at the same time.
 
 ---
 

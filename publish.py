@@ -126,7 +126,9 @@ def save_status(status):
     write_atomic(STATUS, {"schema_version": SCHEMA, "items": status})
     git("config", "user.name", "clipper-bot")
     git("config", "user.email", "bot@users.noreply.github.com")
-    git("add", "status.json", "archive.json")
+    for name in ("status.json", "archive.json", "queue.json"):  # only files that exist: one missing name would make git add save nothing
+        if Path(name).exists():
+            git("add", name)
     if git("diff", "--cached", "--quiet").returncode == 0:
         return True
     git("commit", "-m", "update post status")

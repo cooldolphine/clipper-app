@@ -1,7 +1,9 @@
 // Everything that talks to GitHub. One small client; every error becomes a sentence a person can act on.
 import { migrateQueue, migrateStatus, wrapQueue } from "./queue.js";
 
-export class AppError extends Error {}
+export class AppError extends Error {
+  constructor(message, status) { super(message); this.status = status; }
+}
 
 export function createApi(state, fetchImpl = (...a) => fetch(...a)) {
   const repoPath = () => "/repos/" + encodeURIComponent(state.owner) + "/" + encodeURIComponent(state.repo);
@@ -20,11 +22,11 @@ export function createApi(state, fetchImpl = (...a) => fetch(...a)) {
   async function fail(r) {
     let m = "";
     try { m = (await r.json()).message; } catch (e) { /* no body */ }
-    if (r.status === 401) return new AppError("GitHub rejected the key. Make a new one and save it in Setup.");
-    if (r.status === 403) return new AppError("GitHub blocked this: " + (m || "the key may lack permission, or you hit a rate limit."));
-    if (r.status === 404) return new AppError("Not found. Check the repo names in Setup and that the key can open them.");
-    if (r.status === 422) return new AppError("GitHub refused the request: " + (m || "check the inputs."));
-    return new AppError(m || "GitHub error " + r.status);
+    if (r.status === 401) return new AppError("GitHub rejected the key. Make a new one and save it in Setup.", 401);
+    if (r.status === 403) return new AppError("GitHub blocked this: " + (m || "the key may lack permission, or you hit a rate limit."), 403);
+    if (r.status === 404) return new AppError("Not found. Check the repo names in Setup and that the key can open them.", 404);
+    if (r.status === 422) return new AppError("GitHub refused the request: " + (m || "check the inputs."), 422);
+    return new AppError(m || "GitHub error " + r.status, r.status);
   }
 
   async function getJSON(path) {
@@ -100,14 +102,34 @@ export function createApi(state, fetchImpl = (...a) => fetch(...a)) {
     const d = await getJSON(repoPath() + "/commits/" + run.head_sha + "/status?per_page=100");
     return (d.statuses || []).find((s) => s.context === "progress-" + run.id) || null;
   }
+  /** A release file, downloaded with the key (works for private repos). */
+  async function assetBlob(id) {
+    const r = await api(repoPath() + "/releases/assets/" + id, { accept: "application/octet-stream" });
+    if (!r.ok) throw await fail(r);
+    return r.blob();
+  }
+  async function schedulerRuns() { const d = await getJSON(schedPath() + "/actions/workflows/publish.yml/runs?per_page=3"); return d.workflow_runs || []; }
+
+  /** What the job is doing right now, from the Actions data the key can always read (no extra permission). */
+  async function jobFor(run) {
+    const d = await getJSON(repoPath() + "/actions/runs/" + run.id + "/jobs");
+    const job = (d.jobs || [])[0];
+    if (!job) return null;
+    const steps = job.steps || [];
+    const cur = steps.find((s) => s.status === "in_progress") || null;
+    return { step: cur ? cur.name : (job.status === "queued" ? "Waiting for a runner" : "Starting"), done: steps.filter((s) => s.status === "completed").length, total: steps.length,
+      minutes: cur && cur.started_at ? Math.max(0, Math.round((Date.now() - new Date(cur.started_at).getTime()) / 60000)) : 0 };
+  }
   async function test() {
     const d = await getJSON(repoPath());
     const w = await api(repoPath() + "/actions/workflows/clip.yml");
     if (!w.ok) throw new AppError("Connected to " + d.full_name + ", but clip.yml was not found in .github/workflows.");
     let msg = "Connected to " + d.full_name + ".";
     try { const s = await getJSON(schedPath()); msg += " Scheduler repo " + s.full_name + " works too."; } catch (e) { msg += " Scheduler repo: " + e.message; }
+    try { await getJSON(repoPath() + "/commits/" + encodeURIComponent(state.branch || "main") + "/status"); msg += " Live progress: OK."; }
+    catch (e) { msg += " Live progress is OFF: add the permission 'Commit statuses: Read' to your key."; }
     return msg;
   }
 
-  return { api, getJSON, fail, readFile, writeFile, updateQueue, readQueue, readStatus, readPerformance, readControl, writeControl, kickScheduler, dispatch, listRuns, cancelRun, release, progressFor, test, repoPath, schedPath, b64enc, b64dec };
+  return { api, getJSON, fail, readFile, writeFile, updateQueue, readQueue, readStatus, readPerformance, readControl, writeControl, kickScheduler, dispatch, listRuns, cancelRun, release, progressFor, jobFor, assetBlob, schedulerRuns, test, repoPath, schedPath, b64enc, b64dec };
 }

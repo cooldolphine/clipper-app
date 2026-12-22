@@ -11,6 +11,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 import publish as pb
 
 NOW = datetime(2026, 12, 3, 12, 0, tzinfo=timezone.utc)
+REAL_GIT = pb.git   # the other tests replace pb.git with a fake; this one keeps the real thing
 
 
 def item(i="a", rev=1, when=None, platform="youtube"):
@@ -114,6 +115,46 @@ class FileTests(unittest.TestCase):
         self.assertEqual(pb.load_control(), {"paused": True, "daily_limit": 3})
         Path("control.json").write_text(json.dumps({"daily_limit": "many"}))
         self.assertEqual(pb.load_control()["daily_limit"], 0)
+
+
+class RealGitTests(unittest.TestCase):
+    """The claim must really reach GitHub, with only status.json present (no archive.json, as in a normal repo)."""
+
+    def test_status_is_committed_and_pushed_even_without_archive_json(self):
+        import subprocess
+        pb.git = REAL_GIT
+        with tempfile.TemporaryDirectory() as d:
+            remote, work = os.path.join(d, "remote.git"), os.path.join(d, "work")
+            run = lambda *a, cwd=None: subprocess.run(a, cwd=cwd, capture_output=True, text=True, check=True)
+            run("git", "init", "--bare", "-b", "main", remote)
+            run("git", "clone", remote, work)
+            run("git", "config", "user.email", "t@t", cwd=work)
+            run("git", "config", "user.name", "t", cwd=work)
+            Path(work, "README.md").write_text("x")
+            run("git", "add", "-A", cwd=work)
+            run("git", "commit", "-m", "init", cwd=work)
+            run("git", "push", "origin", "HEAD:main", cwd=work)
+            cwd = os.getcwd()
+            os.chdir(work)
+            try:
+                self.assertFalse(Path("archive.json").exists())
+                self.assertTrue(pb.save_status({"a": {"state": "uploading"}}))
+            finally:
+                os.chdir(cwd)
+            shown = run("git", "--git-dir", remote, "show", "main:status.json").stdout
+            self.assertEqual(json.loads(shown)["items"]["a"]["state"], "uploading")     # it is on the remote
+
+    def test_a_failed_push_is_reported_not_hidden(self):
+        pb.git = REAL_GIT
+        with tempfile.TemporaryDirectory() as d:
+            cwd = os.getcwd()
+            os.chdir(d)
+            try:
+                import subprocess
+                subprocess.run(["git", "init", "-q", "-b", "main"], check=True)
+                self.assertFalse(pb.save_status({}))       # there is no remote: the push fails, and the caller is told
+            finally:
+                os.chdir(cwd)
 
 
 class RunTests(unittest.TestCase):

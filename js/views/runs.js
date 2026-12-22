@@ -15,7 +15,7 @@ export function html({ state, data }) {
     return `<section class="panel" data-run="${r.id}" data-tag="run-${r.run_number}">
       <div class="top"><div class="name">${esc(title.length > 70 ? title.slice(0, 70) + "…" : title)}</div><span class="badge ${l.c}">${l.t}</span></div>
       <div class="meta">Run ${r.run_number} · ${ago(r.created_at)}</div>
-      ${live ? trackerHtml(data.progress[r.id], state.history, r) : ""}
+      ${live ? trackerHtml(data.progress[r.id], state.history, r, (data.progressInfo || {})[r.id]) : ""}
       <div class="actions">
         ${live ? `<button class="small" data-act="cancel">Cancel run</button><button class="small" data-act="notify">Notify me when ready</button>` : ""}
         ${r.status === "completed" && r.conclusion === "success" ? `<button class="small" data-act="review">Review clips</button>` : ""}

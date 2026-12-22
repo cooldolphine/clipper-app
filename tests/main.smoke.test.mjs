@@ -36,7 +36,9 @@ globalThis.fetch = async (url, opt = {}) => {
     { id: 11, run_number: 5, status: "in_progress", created_at: new Date().toISOString(), updated_at: new Date().toISOString(), display_title: "Clip: from the app", head_sha: "abc" },
     { id: 12, run_number: 4, status: "completed", conclusion: "success", created_at: new Date(Date.now() - 36e5).toISOString(), updated_at: new Date().toISOString(), display_title: "Clip: https://youtu.be/aaaaaaaaaaa", head_sha: "def" }] });
   if (/\/commits\/abc\/status/.test(url)) return json(200, { statuses: [{ context: "progress-11", description: "45|Transcribing 40%" }] });
-  if (/\/releases\/tags\/run-4/.test(url)) return json(200, { body: JSON.stringify(clips), assets: clips.map((c) => ({ name: c.file, browser_download_url: "https://github.com/me/auto-clipper/releases/download/run-4/" + c.file })) });
+  if (/\/releases\/tags\/run-4/.test(url)) return json(200, { body: JSON.stringify(clips), assets: clips.map((c, i) => ({ id: 100 + i, size: 10, name: c.file, browser_download_url: "https://github.com/me/auto-clipper/releases/download/run-4/" + c.file })) });
+  if (/\/releases\/assets\/\d+/.test(url)) return { status: 200, ok: true, json: async () => ({}), blob: async () => new Blob(["clip-bytes"]) };
+  if (/workflows\/publish\.yml\/runs/.test(url)) return json(200, { workflow_runs: [{ status: "completed", conclusion: "failure", created_at: new Date().toISOString(), html_url: "https://github.com/me/clipper-app/actions/runs/288" }] });
   if (/\/dispatches/.test(url)) return json(204, null);
   if (opt.method === "PUT") return json(200, {});
   if (/\/contents\//.test(url)) return json(404, {});
@@ -97,6 +99,22 @@ test("Reviewing a run ranks the clips, approving and scheduling writes the queue
   assert.equal(it.when, new Date("2026-12-05T18:00").toISOString());
   assert.ok(calls.some((c) => /workflows\/publish\.yml\/dispatches/.test(c.url)));    // the scheduler was kicked
   assert.match(view(), /Scheduled ✓/);
+});
+
+test("a clip plays from a downloaded file, which also works for a private repo", async () => {
+  navButtons[2].fire("click", {}); await flush();
+  const root = els.view.child;
+  const player = { innerHTML: "" };
+  const card = { dataset: { i: "1" }, querySelector: () => player };
+  pressIn(root, "play", card);
+  await flush(); await flush();
+  assert.ok(calls.some((c) => /\/releases\/assets\/101$/.test(c.url)), "the file was fetched through the API with the key");
+  assert.match(player.innerHTML, /<video controls autoplay playsinline src="blob:/);
+});
+
+test("the Posts tab tells you the scheduler is broken", async () => {
+  navButtons[3].fire("click", {}); await flush(); await flush();
+  assert.match(view(), /The scheduler failed on its last run/);
 });
 
 test("Create starts a run with a valid manifest", async () => {

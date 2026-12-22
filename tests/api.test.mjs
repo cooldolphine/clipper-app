@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { createApi } from "../js/api.js";
 
 const state = { owner: "me", repo: "auto-clipper", branch: "main", sched: "me/clipper-app", token: "TOKEN" };
-const resp = (status, body) => ({ status, ok: status >= 200 && status < 300, json: async () => body });
+const resp = (status, body) => ({ status, ok: status >= 200 && status < 300, json: async () => body, blob: async () => new Blob(["clip-bytes"]) });
 
 function fakeFetch(handler) {
   const calls = [];
@@ -67,6 +67,31 @@ test("missing files fall back; control has safe defaults and is written back", a
   await createApi(state, f).writeControl({ paused: true, daily_limit: "3" });
   const put = f.calls.find((c) => c.opt.method === "PUT");
   assert.deepEqual(JSON.parse(createApi(state).b64dec(put.body.content)), { schema_version: 1, paused: true, daily_limit: 3 });
+});
+
+test("a private repo's clip is downloaded with the key, as a file", async () => {
+  const f = fakeFetch(() => resp(200, {}));
+  const blob = await createApi(state, f).assetBlob(42);
+  assert.equal(await blob.text(), "clip-bytes");
+  assert.match(f.calls[0].url, /\/repos\/me\/auto-clipper\/releases\/assets\/42$/);
+  assert.equal(f.calls[0].opt.headers.Accept, "application/octet-stream");
+  assert.equal(f.calls[0].opt.headers.Authorization, "Bearer TOKEN");
+  await assert.rejects(() => createApi(state, fakeFetch(() => resp(404, {}))).assetBlob(1), /Not found/);
+});
+
+test("errors keep their status, and the job fallback needs no extra permission", async () => {
+  const api = createApi(state, fakeFetch(() => resp(403, { message: "Resource not accessible by personal access token" })));
+  await assert.rejects(() => api.progressFor({ id: 1, head_sha: "x" }), (e) => e.status === 403);
+  const jobs = createApi(state, fakeFetch(() => resp(200, { jobs: [{ status: "in_progress", steps: [{ name: "Set up job", status: "completed" }, { name: "Run clipper", status: "in_progress", started_at: new Date(Date.now() - 39 * 60000).toISOString() }, { name: "Save", status: "queued" }] }] })));
+  const j = await jobs.jobFor({ id: 1 });
+  assert.deepEqual([j.step, j.done, j.total, j.minutes], ["Run clipper", 1, 3, 39]);
+});
+
+test("the connection test says when live progress is not allowed", async () => {
+  const f = fakeFetch((url) => (/\/commits\//.test(url) ? resp(403, {}) : resp(200, { full_name: "me/auto-clipper" })));
+  assert.match(await createApi(state, f).test(), /Live progress is OFF: add the permission 'Commit statuses: Read'/);
+  const ok = fakeFetch(() => resp(200, { full_name: "me/auto-clipper" }));
+  assert.match(await createApi(state, ok).test(), /Live progress: OK/);
 });
 
 test("progress for a run is found by its own status", async () => {

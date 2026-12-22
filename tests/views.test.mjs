@@ -77,11 +77,15 @@ const clips = [
 
 test("Review ranks best first, hides rejected, counts approved", () => {
   const s = defaults();
-  const data = { runs: [{ run_number: 9, status: "completed", conclusion: "success", created_at: new Date().toISOString() }], review: { tag: "run-9", clips, assets: { "a_clip_02.mp4": "https://github.com/x/a_clip_02.mp4" } } };
+  const data = { runs: [{ run_number: 9, status: "completed", conclusion: "success", created_at: new Date().toISOString() }], review: { tag: "run-9", clips, assets: { "a_clip_02.mp4": { id: 7 } } }, blobs: {} };
   let h = review.html({ state: s, data });
   assert.ok(h.indexOf("Best one") < h.indexOf("Weak one") && h.indexOf("Weak one") < h.indexOf("Meh"));
   assert.match(h, /Strong reaction in the first 2 seconds/); assert.match(h, /Below your quality bar/);
-  assert.match(h, /<video controls[^>]*src="https:\/\/github\.com\/x\/a_clip_02\.mp4"/);
+  assert.match(h, /▶ Play preview/);                         // nothing is downloaded until you tap
+  assert.ok(!h.includes("<video"));
+  assert.match(h, /data-act="save"/);
+  data.blobs["a_clip_02.mp4"] = "blob:abc";
+  assert.match(review.html({ state: s, data }), /<video controls autoplay playsinline src="blob:abc">/);
   s.rejected["run-9/a_clip_03.mp4"] = true; s.approved["run-9/a_clip_02.mp4"] = true;
   h = review.html({ state: s, data });
   assert.ok(!/<article[^>]*data-i="2"/.test(h));              // the rejected card is gone from the list
@@ -97,6 +101,17 @@ test("Review buttons call the right action for the right clip", () => {
   const press = (act, extra = {}) => root.fire("click", { target: { closest: (sel) => { if (!sel.startsWith("button")) return null; const b = { dataset: { act, ...extra } }; b.closest = () => (extra.i ? b : card); return b; } } });
   press("approve"); press("improve"); press("reject"); press("batch"); press("undo", { i: "2" });
   assert.deepEqual(ctx.log.calls.map((c) => c.slice(0, 2)), [["toggleApprove", 1], ["openImprove", 1], ["reject", 1], ["openBatch"], ["undoReject", 2]].map((x) => x.slice(0, 2)));
+});
+
+test("Posts warns when the scheduler itself is failing", () => {
+  const s = defaults();
+  const base = { queue: [{ id: "a", title: "One", rev: 1 }], status: {}, control: {} };
+  const bad = posts.html({ state: s, data: { ...base, schedRuns: [{ status: "completed", conclusion: "failure", created_at: new Date().toISOString(), html_url: "https://github.com/x/actions/runs/1" }] } });
+  assert.match(bad, /The scheduler failed on its last run/); assert.match(bad, /Open the log/);
+  const good = posts.html({ state: s, data: { ...base, schedRuns: [{ status: "completed", conclusion: "success", created_at: new Date().toISOString() }] } });
+  assert.ok(!/scheduler failed/.test(good));
+  const cancelled = posts.html({ state: s, data: { ...base, schedRuns: [{ status: "in_progress" }, { status: "completed", conclusion: "cancelled", created_at: new Date().toISOString() }] } });
+  assert.ok(!/scheduler failed/.test(cancelled));
 });
 
 test("Posts: states in plain words, safety controls, stats", () => {
@@ -140,6 +155,15 @@ test("Schedule sheets show slots, conflicts and editable drafts", () => {
   const h = batchSheetHtml([row], [true]);
   assert.match(h, /datetime-local[^>]*value="2026-12-05T18:00"/); assert.match(h, /within 90 minutes/); assert.match(h, /Schedule all/);
   assert.match(postSheetHtml({ title: "T", tags: ["a"], when: "2026-12-05T18:00:00Z" }), /Save changes/);
+});
+
+test("with no live progress the tracker says why and still shows the job is alive", () => {
+  const h = runs.html({ state: defaults(), data: { runs: [{ id: 1, run_number: 48, status: "in_progress", created_at: new Date().toISOString(), display_title: "x" }], progress: {},
+    progressInfo: { 1: { why: "permission", job: { step: "Run clipper", done: 6, total: 12, minutes: 39 } } } } });
+  assert.match(h, /Working: Run clipper for 39 min \(step 7 of 12\)/);
+  assert.match(h, /Commit statuses: Read/);
+  assert.match(h, /class="bar indet"/);
+  assert.ok(!/0% ·/.test(h));                                  // no fake "0%"
 });
 
 test("the tracker never shows a percentage outside 0 to 100", () => {

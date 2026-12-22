@@ -16,7 +16,7 @@ import { keyOf } from "./views/review.js";
 
 const VIEWS = { create, advanced, runs, review, posts, setup };
 const state = load(localStorage);
-const data = { runs: null, progress: {}, review: null, queue: null, status: null, perf: null, control: null };
+const data = { runs: null, progress: {}, progressInfo: {}, blobs: {}, schedRuns: null, review: null, queue: null, status: null, perf: null, control: null };
 const api = createApi(state);
 const $ = (id) => document.getElementById(id);
 const notifyRuns = new Set();
@@ -60,7 +60,14 @@ function closeSheet() { const s = $("sheet"); s.hidden = true; s.innerHTML = "";
 async function loadRuns() {
   data.runs = await api.listRuns();
   const active = data.runs.filter((r) => r.status !== "completed");
-  await Promise.all(active.map(async (r) => { try { data.progress[r.id] = await api.progressFor(r); } catch (e) { /* progress is a nicety */ } }));
+  await Promise.all(active.map(async (r) => {
+    let why = null;
+    try { data.progress[r.id] = await api.progressFor(r); } catch (e) { why = e.status === 403 || e.status === 404 ? "permission" : "error"; }
+    if (data.progress[r.id] || !why) { delete data.progressInfo[r.id]; return; }
+    let job = null;
+    try { job = await api.jobFor(r); } catch (e) { /* even this is optional */ }
+    data.progressInfo[r.id] = { why, job };
+  }));
   for (const r of data.runs) {  // a run that was working and has now finished
     if (seenActive.has(r.id) && r.status === "completed") {
       seenActive.delete(r.id);
@@ -99,12 +106,30 @@ const actions = {
       const rel = await api.release(tag);
       const clips = JSON.parse(rel.body);
       const assets = {};
-      (rel.assets || []).forEach((a) => { assets[a.name] = a.browser_download_url; });
+      (rel.assets || []).forEach((a) => { assets[a.name] = { id: a.id, size: a.size }; });
+      Object.values(data.blobs).forEach((u) => { if (typeof URL.revokeObjectURL === "function") URL.revokeObjectURL(u); });
+      data.blobs = {};
       data.review = { tag, clips: Array.isArray(clips) ? clips : [], assets, runNumber: Number(tag.replace("run-", "")) };
     } catch (e) {
       data.review = { tag, error: e instanceof AppError ? e.message : "Could not read the clips of " + tag + ". Very old runs are deleted automatically." };
     }
     go("review");
+  }),
+  playClip: guard(async (i, el) => {
+    if (el) el.innerHTML = '<span class="meta">Loading the clip…</span>';
+    try {
+      const url = await clipBlob(i);
+      if (el) el.innerHTML = '<video controls autoplay playsinline src="' + url + '"></video>';
+    } catch (e) {
+      if (el) el.innerHTML = '<button class="small" data-act="play">▶ Play preview</button>';
+      throw e;
+    }
+  }),
+  saveClip: guard(async (i) => {
+    toast("Getting the file…");
+    const url = await clipBlob(i), a = document.createElement("a");
+    a.href = url; a.download = data.review.clips[i].file;
+    if (a.click) a.click();
   }),
   toggleApprove(i) { const k = keyOf(data.review.tag, data.review.clips[i]); state.approved[k] = !state.approved[k]; persist(); render(); },
   reject(i) { const k = keyOf(data.review.tag, data.review.clips[i]); state.rejected[k] = true; delete state.approved[k]; persist(); render(); },
@@ -195,7 +220,15 @@ const actions = {
   wipe() { if (!confirm("Delete all Clip Desk data on this phone, including the key?")) return; wipe(localStorage); location.reload(); },
 };
 
+async function clipBlob(i) {
+  const clip = data.review.clips[i], asset = data.review.assets[clip.file];
+  if (!asset) throw new AppError("This clip's file is no longer in the release.");
+  if (!data.blobs[clip.file]) data.blobs[clip.file] = URL.createObjectURL(await api.assetBlob(asset.id));
+  return data.blobs[clip.file];
+}
+
 async function loadPosts() {
+  data.schedRuns = await api.schedulerRuns().catch(() => null);
   [data.queue, data.status, data.perf, data.control] = await Promise.all([api.readQueue(), api.readStatus(), api.readPerformance().catch(() => null), api.readControl().then((r) => r.data)]);
   if (tab === "posts") render();
 }

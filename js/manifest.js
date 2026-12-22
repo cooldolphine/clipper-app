@@ -14,7 +14,7 @@ export const ENUMS = {
   hook: ["auto", "off"], audio: ["on", "off"], cut_silence: ["on", "off"], comments: ["on", "off"],
   effects: ["conservative", "energetic", "minimal"],
 };
-export const RANGES = { min_score: [30, 90], height: [720, 1440], candidates: [1, 6], caption_margin: [60, 600], facecam_size: [0.1, 0.5] };
+export const RANGES = { min_score: [30, 90], height: [720, 1440], candidates: [1, 6], caption_margin: [60, 600], facecam_size: [0.1, 0.5], budget_minutes: [30, 280] };
 
 const urlOk = (u) => typeof u === "string" && /^https?:\/\/\S+$/.test(u);
 
