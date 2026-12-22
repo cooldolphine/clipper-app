@@ -108,6 +108,17 @@ export function createApi(state, fetchImpl = (...a) => fetch(...a)) {
     if (!r.ok) throw await fail(r);
     return r.blob();
   }
+  /** The small copy made by previews.yml. The contents API allows browsers; release downloads do not. Null if not made yet. */
+  async function previewBlob(tag, file) {
+    const r = await api(repoPath() + "/contents/" + encodeURIComponent(tag) + "/" + encodeURIComponent(file) + "?ref=previews", { accept: "application/vnd.github.raw+json" });
+    if (r.status === 404) return null;
+    if (!r.ok) throw await fail(r);
+    return new Blob([await r.arrayBuffer()], { type: "video/mp4" });
+  }
+  async function makePreviews(tag) {
+    const r = await api(repoPath() + "/actions/workflows/previews.yml/dispatches", { method: "POST", body: { ref: state.branch || "main", inputs: { tag } } });
+    if (r.status !== 204) throw await fail(r);
+  }
   async function schedulerRuns() { const d = await getJSON(schedPath() + "/actions/workflows/publish.yml/runs?per_page=3"); return d.workflow_runs || []; }
 
   /** What the job is doing right now, from the Actions data the key can always read (no extra permission). */
@@ -131,5 +142,5 @@ export function createApi(state, fetchImpl = (...a) => fetch(...a)) {
     return msg;
   }
 
-  return { api, getJSON, fail, readFile, writeFile, updateQueue, readQueue, readStatus, readPerformance, readControl, writeControl, kickScheduler, dispatch, listRuns, cancelRun, release, progressFor, jobFor, assetBlob, schedulerRuns, test, repoPath, schedPath, b64enc, b64dec };
+  return { api, getJSON, fail, readFile, writeFile, updateQueue, readQueue, readStatus, readPerformance, readControl, writeControl, kickScheduler, dispatch, listRuns, cancelRun, release, progressFor, jobFor, assetBlob, previewBlob, makePreviews, schedulerRuns, test, repoPath, schedPath, b64enc, b64dec };
 }
