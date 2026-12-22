@@ -2,11 +2,10 @@
  "schema_version": 2,
  "items": {
   "422bd72b-60e4-4560-838e-57b6e538c21b": {
-   "state": "uploading",
-   "started_at": "2026-12-22T16:45:16.163905+00:00",
+   "state": "failed",
+   "error": "401 Client Error: Unauthorized for url: https://api.github.com/repos/cooldolphine/auto-clipper/releases/tags/run-48",
    "rev": 1,
-   "attempts": 1,
-   "idem": "038a4fc32836fd72"
+   "attempts": 1
   }
  }
 }
