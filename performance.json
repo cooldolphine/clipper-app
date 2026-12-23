@@ -1,9 +1,57 @@
 {
  "schema_version": 2,
- "updated_at": "2026-12-23T06:05:05.525126+00:00",
+ "updated_at": "2026-12-23T13:49:23.306772+00:00",
  "median_views_per_day": null,
  "analytics": false,
  "videos": [
+  {
+   "video_id": "JM-uy0WslyM",
+   "title": "Insane Energy at Karan Aujla Concert! #Shorts",
+   "meta": {
+    "source_title": "EVERYONE WENT CRAZY AT KARAN AUJLA CONCERT 😱😍",
+    "channel": "Anshu Bisht Vlogss",
+    "source": "https://youtu.be/Zvt97BtYXgM",
+    "start": 554,
+    "topics": [],
+    "game": null,
+    "ai_title": "Massive Concert Stage Setup Revealed!",
+    "ai_titles": [
+     "Massive Concert Stage Setup Revealed!"
+    ],
+    "ai_description": null,
+    "ai_tags": []
+   },
+   "published_at": "2026-12-24T11:30:00.000Z"
+  },
+  {
+   "video_id": "f2mNW6Wk-SE",
+   "title": "Massive Concert Stage Setup Revealed! #Shorts",
+   "meta": {
+    "source_title": "EVERYONE WENT CRAZY AT KARAN AUJLA CONCERT 😱😍",
+    "channel": "Anshu Bisht Vlogss",
+    "source": "https://youtu.be/Zvt97BtYXgM",
+    "start": 554,
+    "topics": [],
+    "game": null,
+    "ai_title": "Massive Concert Stage Setup Revealed!",
+    "ai_titles": [
+     "Massive Concert Stage Setup Revealed!"
+    ],
+    "ai_description": null,
+    "ai_tags": []
+   },
+   "published_at": "2026-12-23T11:18:00.000Z",
+   "views": 0,
+   "likes": 0,
+   "comments": 0,
+   "duration_s": 59.0,
+   "checked_at": "2026-12-23T13:49:23.306730+00:00",
+   "source": "public",
+   "age_days": 0.5,
+   "views_per_day": 0.0,
+   "engagement_per_1000": 0.0,
+   "relative": null
+  },
   {
    "video_id": "mHQZFtMp1X8",
    "title": "Which Maggi Is Best? #Shorts",
@@ -41,10 +89,10 @@
    "likes": 2,
    "comments": 0,
    "duration_s": 63.0,
-   "checked_at": "2026-12-23T06:05:05.525082+00:00",
+   "checked_at": "2026-12-23T13:49:23.306710+00:00",
    "source": "public",
-   "age_days": 0.55,
-   "views_per_day": 5.45,
+   "age_days": 0.87,
+   "views_per_day": 3.45,
    "engagement_per_1000": 666.67,
    "relative": null
   }
