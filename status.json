@@ -42,10 +42,28 @@
    "idem": "038a4fc32836fd72"
   },
   "a52165c8-1431-478b-b9c8-22f237491394": {
-   "state": "uploading",
-   "started_at": "2026-12-23T08:57:29.503609+00:00",
+   "state": "uploaded",
+   "video_id": "f2mNW6Wk-SE",
+   "url": "https://youtu.be/f2mNW6Wk-SE",
+   "scheduled": true,
+   "publish_at": "2026-12-23T11:18:00.000Z",
    "rev": 1,
-   "attempts": 1,
+   "uploaded_at": "2026-12-23T08:57:34.357602+00:00",
+   "title": "Massive Concert Stage Setup Revealed! #Shorts",
+   "meta": {
+    "source_title": "EVERYONE WENT CRAZY AT KARAN AUJLA CONCERT 😱😍",
+    "channel": "Anshu Bisht Vlogss",
+    "source": "https://youtu.be/Zvt97BtYXgM",
+    "start": 554,
+    "topics": [],
+    "game": null,
+    "ai_title": "Massive Concert Stage Setup Revealed!",
+    "ai_titles": [
+     "Massive Concert Stage Setup Revealed!"
+    ],
+    "ai_description": null,
+    "ai_tags": []
+   },
    "idem": "aed7b73fa9181ba3"
   }
  }
