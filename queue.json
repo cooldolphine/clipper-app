@@ -105,45 +105,6 @@
     "ai_description": null,
     "ai_tags": []
    }
-  },
-  {
-   "id": "4930b3ad-0739-474a-b5e9-9a53c079d7f1",
-   "platform": "youtube",
-   "repo": "cooldolphine/auto-clipper",
-   "run": 51,
-   "file": "Zvt97BtYXgM_clip_06.mp4",
-   "title": "Insane Energy at Karan Aujla Concert! #Shorts",
-   "description": "Insane Energy at Karan Aujla Concert!\n\nWatch the full video: https://youtu.be/Zvt97BtYXgM?t=230s\nOriginal video by Anshu Bisht Vlogss\n\n#Everyone #Went #Shorts #Gaming",
-   "tags": [
-    "Everyone",
-    "Went",
-    "Crazy",
-    "Karan",
-    "Aujla",
-    "Concert",
-    "Anshu Bisht Vlogss",
-    "Shorts",
-    "Gaming",
-    "Gameplay",
-    "Funny moments",
-    "Highlights"
-   ],
-   "when": "2026-12-24T11:30:00.000Z",
-   "rev": 1,
-   "meta": {
-    "source_title": "EVERYONE WENT CRAZY AT KARAN AUJLA CONCERT 😱😍",
-    "channel": "Anshu Bisht Vlogss",
-    "source": "https://youtu.be/Zvt97BtYXgM",
-    "start": 554,
-    "topics": [],
-    "game": null,
-    "ai_title": "Massive Concert Stage Setup Revealed!",
-    "ai_titles": [
-     "Massive Concert Stage Setup Revealed!"
-    ],
-    "ai_description": null,
-    "ai_tags": []
-   }
   }
  ]
 }
