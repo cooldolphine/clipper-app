@@ -1,6 +1,6 @@
 {
  "schema_version": 2,
- "updated_at": "2026-12-23T00:11:45.062214+00:00",
+ "updated_at": "2026-12-23T06:05:05.525126+00:00",
  "median_views_per_day": null,
  "analytics": false,
  "videos": [
@@ -41,10 +41,10 @@
    "likes": 2,
    "comments": 0,
    "duration_s": 63.0,
-   "checked_at": "2026-12-23T00:11:45.062160+00:00",
+   "checked_at": "2026-12-23T06:05:05.525082+00:00",
    "source": "public",
-   "age_days": 0.5,
-   "views_per_day": 6.0,
+   "age_days": 0.55,
+   "views_per_day": 5.45,
    "engagement_per_1000": 666.67,
    "relative": null
   }
