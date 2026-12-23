@@ -1,6 +1,6 @@
 {
  "schema_version": 2,
- "updated_at": "2026-12-23T13:49:23.306772+00:00",
+ "updated_at": "2026-12-23T19:47:37.462999+00:00",
  "median_views_per_day": null,
  "analytics": false,
  "videos": [
@@ -45,7 +45,7 @@
    "likes": 0,
    "comments": 0,
    "duration_s": 59.0,
-   "checked_at": "2026-12-23T13:49:23.306730+00:00",
+   "checked_at": "2026-12-23T19:47:37.462928+00:00",
    "source": "public",
    "age_days": 0.5,
    "views_per_day": 0.0,
@@ -89,10 +89,10 @@
    "likes": 2,
    "comments": 0,
    "duration_s": 63.0,
-   "checked_at": "2026-12-23T13:49:23.306710+00:00",
+   "checked_at": "2026-12-23T19:47:37.462948+00:00",
    "source": "public",
-   "age_days": 0.87,
-   "views_per_day": 3.45,
+   "age_days": 1.12,
+   "views_per_day": 2.68,
    "engagement_per_1000": 666.67,
    "relative": null
   }
