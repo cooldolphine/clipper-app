@@ -144,6 +144,45 @@
     "ai_description": null,
     "ai_tags": []
    }
+  },
+  {
+   "id": "79bd18bb-c91d-4098-8147-bd981d10666e",
+   "platform": "youtube",
+   "repo": "cooldolphine/auto-clipper",
+   "run": 51,
+   "file": "Zvt97BtYXgM_clip_02.mp4",
+   "title": "Insane Energy at Karan Aujla Concert! #Shorts",
+   "description": "Insane Energy at Karan Aujla Concert!\n\nWatch the full video: https://youtu.be/Zvt97BtYXgM?t=230s\nOriginal video by Anshu Bisht Vlogss\n\n#Everyone #Went #Shorts #Gaming",
+   "tags": [
+    "Everyone",
+    "Went",
+    "Crazy",
+    "Karan",
+    "Aujla",
+    "Concert",
+    "Anshu Bisht Vlogss",
+    "Shorts",
+    "Gaming",
+    "Gameplay",
+    "Funny moments",
+    "Highlights"
+   ],
+   "when": "2026-12-24T11:30:00.000Z",
+   "rev": 1,
+   "meta": {
+    "source_title": "EVERYONE WENT CRAZY AT KARAN AUJLA CONCERT 😱😍",
+    "channel": "Anshu Bisht Vlogss",
+    "source": "https://youtu.be/Zvt97BtYXgM",
+    "start": 230,
+    "topics": [],
+    "game": null,
+    "ai_title": "Insane Energy at Karan Aujla Concert!",
+    "ai_titles": [
+     "Insane Energy at Karan Aujla Concert!"
+    ],
+    "ai_description": null,
+    "ai_tags": []
+   }
   }
  ]
 }
