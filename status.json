@@ -67,10 +67,28 @@
    "idem": "aed7b73fa9181ba3"
   },
   "4930b3ad-0739-474a-b5e9-9a53c079d7f1": {
-   "state": "uploading",
-   "started_at": "2026-12-23T08:59:30.414142+00:00",
+   "state": "uploaded",
+   "video_id": "JM-uy0WslyM",
+   "url": "https://youtu.be/JM-uy0WslyM",
+   "scheduled": true,
+   "publish_at": "2026-12-24T11:30:00.000Z",
    "rev": 1,
-   "attempts": 1,
+   "uploaded_at": "2026-12-23T08:59:38.583524+00:00",
+   "title": "Insane Energy at Karan Aujla Concert! #Shorts",
+   "meta": {
+    "source_title": "EVERYONE WENT CRAZY AT KARAN AUJLA CONCERT 😱😍",
+    "channel": "Anshu Bisht Vlogss",
+    "source": "https://youtu.be/Zvt97BtYXgM",
+    "start": 554,
+    "topics": [],
+    "game": null,
+    "ai_title": "Massive Concert Stage Setup Revealed!",
+    "ai_titles": [
+     "Massive Concert Stage Setup Revealed!"
+    ],
+    "ai_description": null,
+    "ai_tags": []
+   },
    "idem": "3d7178bc5add20e3"
   }
  }
