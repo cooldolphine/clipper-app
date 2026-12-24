@@ -1,9 +1,28 @@
 {
  "schema_version": 2,
- "updated_at": "2026-12-23T23:58:12.043813+00:00",
+ "updated_at": "2026-12-24T05:00:41.072932+00:00",
  "median_views_per_day": null,
  "analytics": false,
  "videos": [
+  {
+   "video_id": "G5TaPQ2BJdU",
+   "title": "Backstage VIP Access Secrets! #Shorts",
+   "meta": {
+    "source_title": "EVERYONE WENT CRAZY AT KARAN AUJLA CONCERT 😱😍",
+    "channel": "Anshu Bisht Vlogss",
+    "source": "https://youtu.be/Zvt97BtYXgM",
+    "start": 350.54,
+    "topics": [],
+    "game": null,
+    "ai_title": "Backstage VIP Access Secrets!",
+    "ai_titles": [
+     "Backstage VIP Access Secrets!"
+    ],
+    "ai_description": null,
+    "ai_tags": []
+   },
+   "published_at": "2026-12-25T00:30:00.000Z"
+  },
   {
    "video_id": "JM-uy0WslyM",
    "title": "Insane Energy at Karan Aujla Concert! #Shorts",
@@ -45,9 +64,9 @@
    "likes": 0,
    "comments": 0,
    "duration_s": 59.0,
-   "checked_at": "2026-12-23T23:58:12.043761+00:00",
+   "checked_at": "2026-12-24T05:00:41.072866+00:00",
    "source": "public",
-   "age_days": 0.53,
+   "age_days": 0.74,
    "views_per_day": 0.0,
    "engagement_per_1000": 0.0,
    "relative": null
@@ -89,10 +108,10 @@
    "likes": 2,
    "comments": 0,
    "duration_s": 63.0,
-   "checked_at": "2026-12-23T23:58:12.043777+00:00",
+   "checked_at": "2026-12-24T05:00:41.072885+00:00",
    "source": "public",
-   "age_days": 1.29,
-   "views_per_day": 3.1,
+   "age_days": 1.5,
+   "views_per_day": 2.67,
    "engagement_per_1000": 500.0,
    "relative": null
   }
