@@ -15,7 +15,7 @@ export function html({ state, data }) {
     const shown = all.filter((x) => !state.rejected[x.key]).sort((a, b) => score(b.c) - score(a.c));
     const gone = all.filter((x) => state.rejected[x.key]);
     const approved = shown.filter((x) => state.approved[x.key] && !(state.scheduled || {})[x.key]).length;
-    body = (shown.length ? shown.map((x) => clipCardHtml(x.c, x.i, { blob: (data.blobs || {})[x.c.file], preview: rv.assets[x.c.preview], full: rv.assets[x.c.file], ghUrl: (rv.assets[x.c.file] || {}).url, note: (data.notes || {})[x.c.file], approved: !!state.approved[x.key], scheduled: !!(state.scheduled || {})[x.key] })).join("") : `<section class="panel"><p>No clips left to review in this run.</p></section>`) +
+    body = (shown.length ? shown.map((x) => clipCardHtml(x.c, x.i, { blob: (data.blobs || {})[x.c.file], mode: data.repoPublic ? "direct" : "private", directUrl: (rv.assets[x.c.file] || {}).url, ghUrl: (rv.assets[x.c.file] || {}).url, fullSize: (rv.assets[x.c.file] || {}).size, hasPreview: !!(x.c.preview && data.previews && data.previews.has(x.c.preview)), note: (data.notes || {})[x.c.file], approved: !!state.approved[x.key], scheduled: !!(state.scheduled || {})[x.key] })).join("") : `<section class="panel"><p>No clips left to review in this run.</p></section>`) +
       (gone.length ? `<details><summary>Rejected (${gone.length})</summary>${gone.map((x) => `<div class="panel top"><div class="name">${esc(bestTitle(x.c))}</div><button class="small" data-act="undo" data-i="${x.i}">Undo</button></div>`).join("")}</details>` : "") +
       (approved ? `<div class="stickybar"><button class="primary" data-act="batch">Schedule ${approved} approved clip${approved > 1 ? "s" : ""}</button></div>` : "");
   }
@@ -35,6 +35,5 @@ export function bind(root, ctx) {
     else if (a === "improve") ctx.actions.openImprove(i);
     else if (a === "batch") ctx.actions.openBatch();
     else if (a === "play") ctx.actions.playClip(i, card.querySelector(".player"));
-    else if (a === "save") ctx.actions.saveClip(i, card.querySelector(".dlnote"));
   });
 }

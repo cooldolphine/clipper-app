@@ -25,7 +25,7 @@ store["clipdesk.v2"] = JSON.stringify({ version: 2, owner: "me", repo: "auto-cli
 const b64 = (o) => Buffer.from(JSON.stringify(o)).toString("base64");
 const clips = [
   { file: "a_clip_01.mp4", length: 40, start: 100, end: 140, source_duration: 3600, source: "https://youtu.be/aaaaaaaaaaa", source_title: "GTA stream", channel: "C", ai_titles: ["Weak one"], quality: { overall: 62, verdict: "post", why: "Okay", issues: [] }, recipe: { source: "https://youtu.be/aaaaaaaaaaa", start: 100, end: 140 } },
-  { file: "a_clip_02.mp4", length: 55, start: 900, end: 955, source_duration: 3600, source: "https://youtu.be/aaaaaaaaaaa", source_title: "GTA stream", channel: "C", ai_titles: ["Best one"], quality: { overall: 91, verdict: "post", why: "Strong reaction in the first 2 seconds", issues: [] }, caption_lines: [{ t0: 0, t1: 2, text: "arre bhai" }], recipe: { source: "https://youtu.be/aaaaaaaaaaa", start: 900, end: 955 } },
+  { file: "a_clip_02.mp4", length: 55, start: 900, end: 955, source_duration: 3600, source: "https://youtu.be/aaaaaaaaaaa", source_title: "GTA stream", channel: "C", ai_titles: ["Best one"], quality: { overall: 91, verdict: "post", why: "Strong reaction in the first 2 seconds", issues: [] }, preview: "a_clip_02_preview.mp4", caption_lines: [{ t0: 0, t1: 2, text: "arre bhai" }], recipe: { source: "https://youtu.be/aaaaaaaaaaa", start: 900, end: 955 } },
 ];
 const calls = [];
 const json = (status, body) => ({ status, ok: status >= 200 && status < 300, json: async () => body });
@@ -37,7 +37,9 @@ globalThis.fetch = async (url, opt = {}) => {
     { id: 12, run_number: 4, status: "completed", conclusion: "success", created_at: new Date(Date.now() - 36e5).toISOString(), updated_at: new Date().toISOString(), display_title: "Clip: https://youtu.be/aaaaaaaaaaa", head_sha: "def" }] });
   if (/\/commits\/abc\/status/.test(url)) return json(200, { statuses: [{ context: "progress-11", description: "45|Transcribing 40%" }] });
   if (/\/releases\/tags\/run-4/.test(url)) return json(200, { body: JSON.stringify(clips), assets: clips.map((c, i) => ({ id: 100 + i, size: 10, name: c.file, browser_download_url: "https://github.com/me/auto-clipper/releases/download/run-4/" + c.file })) });
-  if (/\/releases\/assets\/\d+/.test(url)) return { status: 200, ok: true, json: async () => ({}), blob: async () => new Blob(["clip-bytes"]) };
+  if (/\/contents\/run-4\?ref=previews$/.test(url)) return json(200, [{ name: "a_clip_02_preview.mp4" }]);
+  if (/\/contents\/run-4\/a_clip_02_preview\.mp4\?ref=previews$/.test(url)) return { status: 200, ok: true, json: async () => ({}), blob: async () => new Blob(["clip-bytes"]) };
+  if (/\/repos\/me\/auto-clipper$/.test(url)) return json(200, { private: true, full_name: "me/auto-clipper" });
   if (/workflows\/publish\.yml\/runs/.test(url)) return json(200, { workflow_runs: [{ status: "completed", conclusion: "failure", created_at: new Date().toISOString(), html_url: "https://github.com/me/clipper-app/actions/runs/288" }] });
   if (/\/dispatches/.test(url)) return json(204, null);
   if (opt.method === "PUT") return json(200, {});
@@ -101,27 +103,31 @@ test("Reviewing a run ranks the clips, approving and scheduling writes the queue
   assert.match(view(), /Scheduled ✓/);
 });
 
-test("a clip plays from a downloaded file, which also works for a private repo", async () => {
+test("a private repo's clip plays from its small preview on the previews branch", async () => {
   navButtons[2].fire("click", {}); await flush();
   const root = els.view.child;
+  assert.match(view(), /▶ Play preview/);                                 // only the clip that has a preview offers Play
+  assert.match(view(), /No quick preview for this clip/);                 // the other one says so
+  assert.match(view(), /⬇ Download full quality \(opens GitHub/);
   const player = { innerHTML: "" };
   const card = { dataset: { i: "1" }, querySelector: () => player };
   pressIn(root, "play", card);
   await flush(); await flush();
-  assert.ok(calls.some((c) => /\/releases\/assets\/101$/.test(c.url)), "the file was fetched through the API with the key");
+  assert.ok(calls.some((c) => /\/contents\/run-4\/a_clip_02_preview\.mp4\?ref=previews$/.test(c.url)), "the preview was fetched through the contents API");
+  assert.ok(!calls.some((c) => /\/releases\/assets\//.test(c.url)), "the release file is never fetched from the page");
   assert.match(player.innerHTML, /<video controls autoplay playsinline src="blob:/);
 });
 
 test("a failed preview download says why on the card and offers the GitHub link", async () => {
   const realFetch = globalThis.fetch;
-  globalThis.fetch = async (url, opt = {}) => (/\/releases\/assets\//.test(url) ? json(403, { message: "blocked" }) : realFetch(url, opt));
+  globalThis.fetch = async (url, opt = {}) => (/\/contents\/run-4\/a_clip_02_preview/.test(url) ? json(403, { message: "blocked" }) : realFetch(url, opt));
   navButtons[2].fire("click", {}); await flush();
   const player = { innerHTML: "" };
-  pressIn(els.view.child, "play", { dataset: { i: "0" }, querySelector: () => player });
+  pressIn(els.view.child, "play", { dataset: { i: "1" }, querySelector: () => player });
   await flush(); await flush();
   globalThis.fetch = realFetch;
-  assert.match(view(), /Could not load the preview here: GitHub blocked this/);
-  assert.match(view(), /Open on GitHub/);
+  assert.match(view(), /Could not load the preview: GitHub blocked this/);
+  assert.match(view(), /Download full quality \(opens GitHub/);
 });
 
 test("the Posts tab tells you the scheduler is broken", async () => {

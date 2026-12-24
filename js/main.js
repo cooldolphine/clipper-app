@@ -16,7 +16,7 @@ import { keyOf } from "./views/review.js";
 
 const VIEWS = { create, advanced, runs, review, posts, setup };
 const state = load(localStorage);
-const data = { runs: null, progress: {}, progressInfo: {}, blobs: {}, notes: {}, schedRuns: null, review: null, queue: null, status: null, perf: null, control: null };
+const data = { runs: null, progress: {}, progressInfo: {}, blobs: {}, notes: {}, previews: new Set(), repoPublic: undefined, schedRuns: null, review: null, queue: null, status: null, perf: null, control: null };
 const api = createApi(state);
 const $ = (id) => document.getElementById(id);
 const notifyRuns = new Set();
@@ -107,6 +107,8 @@ const actions = {
       const clips = JSON.parse(rel.body);
       const assets = {};
       (rel.assets || []).forEach((a) => { assets[a.name] = { id: a.id, size: a.size, url: a.browser_download_url }; });
+      if (data.repoPublic === undefined) { try { data.repoPublic = (await api.repoInfo()).private === false; } catch (e) { data.repoPublic = false; } }
+      data.previews = new Set(await api.previewNames(tag).catch(() => []));
       Object.values(data.blobs).forEach((u) => { if (typeof URL.revokeObjectURL === "function") URL.revokeObjectURL(u); });
       data.blobs = {};
       data.notes = {};
@@ -120,24 +122,13 @@ const actions = {
     const clip = data.review.clips[i];
     delete data.notes[clip.file];
     try {
-      const url = await clipBlob(i, (got, total) => { if (el) el.innerHTML = '<span class="meta">Downloading the preview… ' + (total ? Math.round((got / total) * 100) + "%" : mbText(got)) + "</span>"; }, true);
+      if (!clip.preview || !data.previews.has(clip.preview)) throw new AppError("There is no quick preview for this clip.");
+      const blob = await api.previewBlob(data.review.tag, clip.preview, (got, total) => { if (el) el.innerHTML = '<span class="meta">Downloading the preview… ' + mbText(got) + "</span>"; });
+      const url = URL.createObjectURL(blob);
+      data.blobs[clip.file] = url;
       if (el) el.innerHTML = '<video controls autoplay playsinline src="' + url + '"></video>';
     } catch (e) {
-      data.notes[clip.file] = "Could not load the preview here: " + (e.message || e) + " You can still open it on GitHub.";
-      render();
-    }
-  }),
-  saveClip: guard(async (i, note) => {
-    const clip = data.review.clips[i];
-    if (note) note.textContent = "Downloading the full-quality clip… 0%";
-    try {
-      const url = await clipBlob(i, (got, total) => { if (note) note.textContent = "Downloading the full-quality clip… " + (total ? Math.round((got / total) * 100) + "%" : mbText(got)); }, false);
-      const a = document.createElement("a");
-      a.href = url; a.download = clip.file;
-      if (a.click) a.click();
-      if (note) note.textContent = "Saved to your phone's downloads.";
-    } catch (e) {
-      data.notes[clip.file] = "Download failed: " + (e.message || e) + " Use Open on GitHub instead.";
+      data.notes[clip.file] = "Could not load the preview: " + (e.message || e) + " Use the download link instead.";
       render();
     }
   }),
@@ -231,17 +222,6 @@ const actions = {
 };
 
 const mbText = (n) => (n / 1048576).toFixed(1) + " MB";
-
-/** Download a clip (the small preview when asked and available, else the full file) with the key; kept in memory per file. */
-async function clipBlob(i, onProgress, preferPreview) {
-  const clip = data.review.clips[i], rv = data.review;
-  const asset = (preferPreview && rv.assets[clip.preview]) || rv.assets[clip.file];
-  if (!asset) throw new AppError("This clip's file is no longer in the release.");
-  const key = (asset === rv.assets[clip.preview] ? "preview:" : "full:") + clip.file;
-  if (!data.blobs[key]) data.blobs[key] = URL.createObjectURL(await api.assetBlob(asset.id, onProgress, asset.size));
-  if (asset === rv.assets[clip.preview]) data.blobs[clip.file] = data.blobs[key];   // the card shows whichever was played
-  return data.blobs[key];
-}
 
 async function loadPosts() {
   data.schedRuns = await api.schedulerRuns().catch(() => null);

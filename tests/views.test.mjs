@@ -77,22 +77,31 @@ const clips = [
 
 test("Review ranks best first, hides rejected, counts approved", () => {
   const s = defaults();
-  const data = { runs: [{ run_number: 9, status: "completed", conclusion: "success", created_at: new Date().toISOString() }], review: { tag: "run-9", clips, assets: { "a_clip_02.mp4": { id: 7, size: 18874368, url: "https://github.com/me/r/releases/download/run-9/a_clip_02.mp4" }, "a_clip_02_preview.mp4": { id: 8, size: 3200000 } } }, blobs: {}, notes: {} };
+  const data = { runs: [{ run_number: 9, status: "completed", conclusion: "success", created_at: new Date().toISOString() }], review: { tag: "run-9", clips, assets: { "a_clip_02.mp4": { id: 7, size: 18874368, url: "https://github.com/me/r/releases/download/run-9/a_clip_02.mp4" } } }, blobs: {}, notes: {}, previews: new Set(), repoPublic: false };
   let h = review.html({ state: s, data });
   assert.ok(h.indexOf("Best one") < h.indexOf("Weak one") && h.indexOf("Weak one") < h.indexOf("Meh"));
   assert.match(h, /Strong reaction in the first 2 seconds/); assert.match(h, /Below your quality bar/);
-  assert.match(h, /▶ Play \(18\.0 MB\)/);                    // no preview file for this clip: the full file is played
-  assert.match(h, /Download full quality \(18\.0 MB\)/);
-  assert.match(h, /Open on GitHub/);
+  // a private repo and no preview on the previews branch: say so, and give the real download link
+  assert.match(h, /No quick preview for this clip/);
+  assert.match(h, /⬇ Download full quality \(opens GitHub, 18\.0 MB\)/);
+  assert.match(h, /href="https:\/\/github\.com\/me\/r\/releases\/download\/run-9\/a_clip_02\.mp4" target="_blank"/);
   assert.ok(!h.includes("<video"));
-  assert.match(h, /data-act="save"/);
+  // the preview exists: one big Play button
   data.review.clips[1].preview = "a_clip_02_preview.mp4";
-  assert.match(review.html({ state: s, data }), /▶ Play preview \(3\.1 MB\)/);   // with a preview: small and clearly labelled
-  data.notes["a_clip_02.mp4"] = "Could not load the preview here: Not found.";
-  assert.match(review.html({ state: s, data }), /Could not load the preview here: Not found\./);   // errors stay on the card
+  data.previews = new Set(["a_clip_02_preview.mp4"]);
+  assert.match(review.html({ state: s, data }), /▶ Play preview/);
+  data.notes["a_clip_02.mp4"] = "Could not load the preview: Not found.";
+  assert.match(review.html({ state: s, data }), /Could not load the preview: Not found\./);   // errors stay on the card
   delete data.notes["a_clip_02.mp4"];
   data.blobs["a_clip_02.mp4"] = "blob:abc";
   assert.match(review.html({ state: s, data }), /<video controls autoplay playsinline src="blob:abc">/);
+  delete data.blobs["a_clip_02.mp4"];
+  // a PUBLIC repo: the browser plays and downloads straight from the release link, nothing to fetch
+  data.repoPublic = true;
+  const pub = review.html({ state: s, data });
+  assert.match(pub, /<video controls playsinline preload="metadata" src="https:\/\/github\.com\/me\/r\/releases\/download\/run-9\/a_clip_02\.mp4">/);
+  assert.match(pub, /download>⬇ Download full quality \(18\.0 MB\)/);
+  data.repoPublic = false;
   s.rejected["run-9/a_clip_03.mp4"] = true; s.approved["run-9/a_clip_02.mp4"] = true;
   h = review.html({ state: s, data });
   assert.ok(!/<article[^>]*data-i="2"/.test(h));              // the rejected card is gone from the list

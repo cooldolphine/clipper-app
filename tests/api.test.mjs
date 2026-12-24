@@ -69,23 +69,22 @@ test("missing files fall back; control has safe defaults and is written back", a
   assert.deepEqual(JSON.parse(createApi(state).b64dec(put.body.content)), { schema_version: 1, paused: true, daily_limit: 3 });
 });
 
-test("a private repo's clip is downloaded with the key, as a file", async () => {
+test("previews are read through the contents API, which a web page is allowed to call", async () => {
   const f = fakeFetch(() => resp(200, {}));
-  const blob = await createApi(state, f).assetBlob(42);
+  const blob = await createApi(state, f).previewBlob("run-4", "a_clip_02_preview.mp4");
   assert.equal(await blob.text(), "clip-bytes");
-  assert.match(f.calls[0].url, /\/repos\/me\/auto-clipper\/releases\/assets\/42$/);
-  assert.equal(f.calls[0].opt.headers.Accept, "application/octet-stream");
+  assert.match(f.calls[0].url, /\/repos\/me\/auto-clipper\/contents\/run-4\/a_clip_02_preview\.mp4\?ref=previews$/);
+  assert.equal(f.calls[0].opt.headers.Accept, "application/vnd.github.raw+json");
   assert.equal(f.calls[0].opt.headers.Authorization, "Bearer TOKEN");
-  await assert.rejects(() => createApi(state, fakeFetch(() => resp(404, {}))).assetBlob(1), /Not found/);
+  await assert.rejects(() => createApi(state, fakeFetch(() => resp(404, {}))).previewBlob("run-4", "x.mp4"), /Not found/);
 });
 
-test("a download reports its progress", async () => {
-  const chunks = [new Uint8Array(40), new Uint8Array(60)];
-  const f = fakeFetch(() => ({ status: 200, ok: true, json: async () => ({}), headers: { get: () => "100" }, body: { getReader() { let i = 0; return { read: async () => (i < chunks.length ? { done: false, value: chunks[i++] } : { done: true }) }; } } }));
-  const seen = [];
-  const blob = await createApi(state, f).assetBlob(5, (got, total) => seen.push([got, total]), 100);
-  assert.deepEqual(seen, [[40, 100], [100, 100]]);
-  assert.equal(blob.size, 100);
+test("which previews exist, and whether the repo is public", async () => {
+  const ok = createApi(state, fakeFetch(() => resp(200, [{ name: "a_clip_01_preview.mp4" }, { name: "a_clip_02_preview.mp4" }])));
+  assert.deepEqual(await ok.previewNames("run-4"), ["a_clip_01_preview.mp4", "a_clip_02_preview.mp4"]);
+  assert.deepEqual(await createApi(state, fakeFetch(() => resp(404, {}))).previewNames("run-1"), []);        // an older run: no previews
+  await assert.rejects(() => createApi(state, fakeFetch(() => resp(403, { message: "x" }))).previewNames("run-4"), /blocked/);
+  assert.equal((await createApi(state, fakeFetch(() => resp(200, { private: true }))).repoInfo()).private, true);
 });
 
 test("errors keep their status, and the job fallback needs no extra permission", async () => {

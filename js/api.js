@@ -102,9 +102,9 @@ export function createApi(state, fetchImpl = (...a) => fetch(...a)) {
     const d = await getJSON(repoPath() + "/commits/" + run.head_sha + "/status?per_page=100");
     return (d.statuses || []).find((s) => s.context === "progress-" + run.id) || null;
   }
-  /** A release file, downloaded with the key (works for private repos). */
-  async function assetBlob(id, onProgress, size) {
-    const r = await api(repoPath() + "/releases/assets/" + id, { accept: "application/octet-stream" });
+  /** Download a file with the key, with progress. Used for the small previews on the `previews` branch. */
+  async function blobFrom(path, accept, onProgress, size) {
+    const r = await api(path, { accept });
     if (!r.ok) throw await fail(r);
     if (!onProgress || !r.body || !r.body.getReader) return r.blob();
     const total = Number(size) || Number(r.headers && r.headers.get && r.headers.get("content-length")) || 0;
@@ -118,6 +118,17 @@ export function createApi(state, fetchImpl = (...a) => fetch(...a)) {
     }
     return new Blob(chunks, { type: "video/mp4" });
   }
+  const previewPath = (tag, name) => repoPath() + "/contents/" + encodeURIComponent(tag) + (name ? "/" + encodeURIComponent(name) : "") + "?ref=previews";
+  /** The small preview of a clip (the clipper puts these on the `previews` branch). */
+  const previewBlob = (tag, name, onProgress) => blobFrom(previewPath(tag, name), "application/vnd.github.raw+json", onProgress, 0);
+  /** Names of the previews that exist for a run (empty if there are none, e.g. a run from before previews). */
+  async function previewNames(tag) {
+    const r = await api(previewPath(tag));
+    if (r.status === 404) return [];
+    if (!r.ok) throw await fail(r);
+    return (await r.json()).map((x) => x.name);
+  }
+  const repoInfo = () => getJSON(repoPath());
   async function schedulerRuns() { const d = await getJSON(schedPath() + "/actions/workflows/publish.yml/runs?per_page=3"); return d.workflow_runs || []; }
 
   /** What the job is doing right now, from the Actions data the key can always read (no extra permission). */
@@ -141,5 +152,5 @@ export function createApi(state, fetchImpl = (...a) => fetch(...a)) {
     return msg;
   }
 
-  return { api, getJSON, fail, readFile, writeFile, updateQueue, readQueue, readStatus, readPerformance, readControl, writeControl, kickScheduler, dispatch, listRuns, cancelRun, release, progressFor, jobFor, assetBlob, schedulerRuns, test, repoPath, schedPath, b64enc, b64dec };
+  return { api, getJSON, fail, readFile, writeFile, updateQueue, readQueue, readStatus, readPerformance, readControl, writeControl, kickScheduler, dispatch, listRuns, cancelRun, release, progressFor, jobFor, previewBlob, previewNames, repoInfo, schedulerRuns, test, repoPath, schedPath, b64enc, b64dec };
 }
