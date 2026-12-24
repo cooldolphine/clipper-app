@@ -1,6 +1,6 @@
 {
  "schema_version": 2,
- "updated_at": "2026-12-24T19:37:49.939549+00:00",
+ "updated_at": "2026-12-24T23:47:45.465724+00:00",
  "median_views_per_day": null,
  "analytics": false,
  "videos": [
@@ -45,10 +45,10 @@
    "likes": 1,
    "comments": 0,
    "duration_s": 59.0,
-   "checked_at": "2026-12-24T19:37:49.939487+00:00",
+   "checked_at": "2026-12-24T23:47:45.465656+00:00",
    "source": "public",
-   "age_days": 0.5,
-   "views_per_day": 12.0,
+   "age_days": 0.51,
+   "views_per_day": 11.76,
    "engagement_per_1000": 166.67,
    "relative": null
   },
@@ -74,9 +74,9 @@
    "likes": 0,
    "comments": 0,
    "duration_s": 59.0,
-   "checked_at": "2026-12-24T19:37:49.939503+00:00",
+   "checked_at": "2026-12-24T23:47:45.465675+00:00",
    "source": "public",
-   "age_days": 1.35,
+   "age_days": 1.52,
    "views_per_day": 0.0,
    "engagement_per_1000": 0.0,
    "relative": null
@@ -118,10 +118,10 @@
    "likes": 2,
    "comments": 0,
    "duration_s": 63.0,
-   "checked_at": "2026-12-24T19:37:49.939506+00:00",
+   "checked_at": "2026-12-24T23:47:45.465678+00:00",
    "source": "public",
-   "age_days": 2.11,
-   "views_per_day": 1.9,
+   "age_days": 2.28,
+   "views_per_day": 1.75,
    "engagement_per_1000": 500.0,
    "relative": null
   }
