@@ -67,10 +67,28 @@
    "idem": "aed7b73fa9181ba3"
   },
   "363b03ad-bfb2-4905-bc7a-be145b0998af": {
-   "state": "uploading",
-   "started_at": "2026-12-24T05:00:35.088833+00:00",
+   "state": "uploaded",
+   "video_id": "G5TaPQ2BJdU",
+   "url": "https://youtu.be/G5TaPQ2BJdU",
+   "scheduled": true,
+   "publish_at": "2026-12-25T00:30:00.000Z",
    "rev": 1,
-   "attempts": 1,
+   "uploaded_at": "2026-12-24T05:00:39.354580+00:00",
+   "title": "Backstage VIP Access Secrets! #Shorts",
+   "meta": {
+    "source_title": "EVERYONE WENT CRAZY AT KARAN AUJLA CONCERT 😱😍",
+    "channel": "Anshu Bisht Vlogss",
+    "source": "https://youtu.be/Zvt97BtYXgM",
+    "start": 350.54,
+    "topics": [],
+    "game": null,
+    "ai_title": "Backstage VIP Access Secrets!",
+    "ai_titles": [
+     "Backstage VIP Access Secrets!"
+    ],
+    "ai_description": null,
+    "ai_tags": []
+   },
    "idem": "769208c08204c60c"
   }
  }
