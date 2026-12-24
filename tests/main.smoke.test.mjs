@@ -41,7 +41,6 @@ globalThis.fetch = async (url, opt = {}) => {
   if (/workflows\/publish\.yml\/runs/.test(url)) return json(200, { workflow_runs: [{ status: "completed", conclusion: "failure", created_at: new Date().toISOString(), html_url: "https://github.com/me/clipper-app/actions/runs/288" }] });
   if (/\/dispatches/.test(url)) return json(204, null);
   if (opt.method === "PUT") return json(200, {});
-  if (/\/contents\/run-4\//.test(url)) return { status: 200, ok: true, arrayBuffer: async () => new TextEncoder().encode("clip-bytes").buffer };
   if (/\/contents\//.test(url)) return json(404, {});
   return json(404, {});
 };
@@ -109,8 +108,20 @@ test("a clip plays from a downloaded file, which also works for a private repo",
   const card = { dataset: { i: "1" }, querySelector: () => player };
   pressIn(root, "play", card);
   await flush(); await flush();
-  assert.ok(calls.some((c) => /\/contents\/run-4\/a_clip_02\.mp4\?ref=previews$/.test(c.url)), "the preview was fetched through the contents API");
+  assert.ok(calls.some((c) => /\/releases\/assets\/101$/.test(c.url)), "the file was fetched through the API with the key");
   assert.match(player.innerHTML, /<video controls autoplay playsinline src="blob:/);
+});
+
+test("a failed preview download says why on the card and offers the GitHub link", async () => {
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url, opt = {}) => (/\/releases\/assets\//.test(url) ? json(403, { message: "blocked" }) : realFetch(url, opt));
+  navButtons[2].fire("click", {}); await flush();
+  const player = { innerHTML: "" };
+  pressIn(els.view.child, "play", { dataset: { i: "0" }, querySelector: () => player });
+  await flush(); await flush();
+  globalThis.fetch = realFetch;
+  assert.match(view(), /Could not load the preview here: GitHub blocked this/);
+  assert.match(view(), /Open on GitHub/);
 });
 
 test("the Posts tab tells you the scheduler is broken", async () => {

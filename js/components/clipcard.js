@@ -8,7 +8,11 @@ export function bestTitle(clip) {
 }
 
 /** One reviewable clip: preview, title, quality with a reason, and the three decisions. */
-export function clipCardHtml(clip, i, { blob, hasAsset, approved, scheduled }) {
+const mb = (n) => (n ? (n / 1048576).toFixed(1) + " MB" : "");
+
+export function clipCardHtml(clip, i, { blob, preview, full, ghUrl, note, approved, scheduled }) {
+  const hasAsset = !!(preview || full);
+  const playSize = mb((preview || full || {}).size);
   const q = clip.quality;
   const score = q ? q.overall : (clip.virality != null ? clip.virality : null);
   const why = (q && q.why) || clip.reason || "";
@@ -22,10 +26,12 @@ export function clipCardHtml(clip, i, { blob, hasAsset, approved, scheduled }) {
       ${score != null ? `<div class="score ${qualityClass(score)}" title="Quality score">${Math.round(score)}</div>` : ""}</div>
     ${why ? `<p class="why">${esc(why)}</p>` : ""}${warn}
     <div class="chips">${chips.map((c) => `<span class="chip">${esc(c)}</span>`).join("")}</div>
-    ${blob ? `<div class="player"><video controls autoplay playsinline src="${esc(blob)}"></video></div>` : hasAsset ? `<div class="player"><button class="small" data-act="play">▶ Play preview</button></div>` : '<p class="meta">Preview unavailable.</p>'}
+    ${blob ? `<div class="player"><video controls autoplay playsinline src="${esc(blob)}"></video></div>` : hasAsset ? `<div class="player"><button class="playbtn" data-act="play">▶ Play${preview ? " preview" : ""}${playSize ? " (" + playSize + ")" : ""}</button></div>` : '<p class="meta">This clip has no file in the release any more.</p>'}
+    ${note ? `<p class="bad-text">${esc(note)}</p>` : ""}<p class="meta dlnote" aria-live="polite"></p>
     ${strip}${issues}
     <div class="actions">${scheduled ? `<button class="small" disabled>Scheduled ✓</button>` : `<button class="small" data-act="approve" aria-pressed="${approved}">${approved ? "Approved ✓" : "Approve"}</button>`}
       <button class="small" data-act="improve">Improve</button><button class="small danger" data-act="reject">Reject</button>
-      ${hasAsset ? `<button class="small" data-act="save">Save preview</button>` : ""}</div>
+      </div>
+    <div class="actions">${full ? `<button class="small" data-act="save">⬇ Download full quality (${mb(full.size)})</button>` : ""}${ghUrl ? `<a class="btn small" href="${esc(ghUrl)}" target="_blank" rel="noopener">Open on GitHub</a>` : ""}</div>
   </article>`;
 }

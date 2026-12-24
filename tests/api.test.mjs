@@ -79,6 +79,15 @@ test("a private repo's clip is downloaded with the key, as a file", async () => 
   await assert.rejects(() => createApi(state, fakeFetch(() => resp(404, {}))).assetBlob(1), /Not found/);
 });
 
+test("a download reports its progress", async () => {
+  const chunks = [new Uint8Array(40), new Uint8Array(60)];
+  const f = fakeFetch(() => ({ status: 200, ok: true, json: async () => ({}), headers: { get: () => "100" }, body: { getReader() { let i = 0; return { read: async () => (i < chunks.length ? { done: false, value: chunks[i++] } : { done: true }) }; } } }));
+  const seen = [];
+  const blob = await createApi(state, f).assetBlob(5, (got, total) => seen.push([got, total]), 100);
+  assert.deepEqual(seen, [[40, 100], [100, 100]]);
+  assert.equal(blob.size, 100);
+});
+
 test("errors keep their status, and the job fallback needs no extra permission", async () => {
   const api = createApi(state, fakeFetch(() => resp(403, { message: "Resource not accessible by personal access token" })));
   await assert.rejects(() => api.progressFor({ id: 1, head_sha: "x" }), (e) => e.status === 403);

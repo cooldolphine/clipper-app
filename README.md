@@ -34,7 +34,7 @@ The **phone app and upload scheduler** for [`auto-clipper`](../auto-clipper). On
 
 **Runs.** Each working run shows six plain steps (*Downloading video, Finding strong moments, Checking context, Editing clips, Checking quality, Ready for review*), a percentage, an estimate, **Cancel run** and **Notify me when ready** (a browser notification, which works while the page stays open). Technical text is folded under *Technical details*. A failed run has *Open log* and a hint.
 
-**Review.** Pick a finished run. Clips appear **best first**, each with a preview, a suggested title, the length, a **quality score**, and one line explaining it ("Strong reaction in the first 2 seconds"). Three decisions: **Approve**, **Improve**, **Reject** (with Undo). A bar at the bottom schedules all approved clips at once.
+**Review.** Pick a finished run. Clips appear **best first**, each with a preview, a suggested title, the length, a **quality score**, and one line explaining it ("Strong reaction in the first 2 seconds"). Tap the big **▶ Play preview**: the app downloads a small copy of the clip (a few MB, with a percentage shown) and plays it right there. Three decisions: **Approve**, **Improve**, **Reject** (with Undo). **Download full quality** saves the real clip to your phone, and **Open on GitHub** is a backup link if the in-app download is ever blocked. Any download error is written on the card. A bar at the bottom schedules all approved clips at once.
 
 - **Improve** lists concrete fixes: start later or earlier, end earlier or later, wrong crop (whole frame, follow the face, face on top), captions are wrong, captions cover the subject, **edit the caption words yourself**, too slow, too many effects, remove the headline. It remakes just that clip from the original video; the first version stays in its run. Clips made by an older version have no saved recipe and cannot be improved.
 - **Batch scheduling** suggests the next free slots from your posting times (Setup), keeps posts 90 minutes apart, warns about clashes, and lets you edit each title, description, tags and time before saving.
@@ -209,7 +209,7 @@ The node tests cover: manifest rules, queue formats and free slots, progress ste
 | Post stays *Waiting to upload* | Check the **Pause** switch and the daily limit; tap **Upload now**; read the "Publish scheduled clips" run in the Actions tab. |
 | `Release run-N was not found` | Older than the 10 newest runs. Clip it again. |
 | A run does not start | The app tells you which setting is invalid. Make sure both repos are updated together (the workflow inputs changed). |
-| A clip will not play | Tap **Play preview**: the app downloads the clip with your key and plays it from memory, so private repos work. If it says "Not found" or "blocked", the key must be able to read the clipper repo (Contents: Read). **Save** downloads the file the same way. |
+| A clip will not play or download | The reason is written on the card. The app downloads the file with your key, so the key must read the clipper repo (**Contents: Read**). Use **Open on GitHub** as a backup (it opens while you are signed in to GitHub). Clips made before the preview feature have no small copy and play the full file, which is slower. |
 | Runs shows "Live progress is unavailable" | Add the permission **Commit statuses: Read** to your key (GitHub → Settings → Developer settings → Fine-grained tokens → your key → Edit). Setup → *Save and test* says "Live progress: OK" when it works. Also `auto-clipper`'s workflow needs `statuses: write` (present in the current `clip.yml`). |
 | Posts shows "The scheduler failed on its last run" | Open its log and read the red line. A past cause: `Error: No file ... matched requirements.txt` from a `cache: pip` line in `publish.yml`; remove that line (the current file has none). Uploads only happen when that run is green. |
 | Times are off | Times use your phone's clock and time zone. |
@@ -224,7 +224,10 @@ Replace the app files (`index.html`, `styles.css`, `js/`, `package.json`, `tests
 
 ## Changelog
 
-**Latest (product audit)**
+**Latest (previews)**
+- One tap plays a small preview with a visible download percentage; a separate button downloads the full-quality clip; errors show on the card with a GitHub link.
+
+**Product audit**
 - New screens: simple Create, plain-language Runs, ranked Review with Approve / Improve / Reject, batch scheduling with suggested slots, Posts with safety controls.
 - At-most-once uploads, Pause switch, daily limit, atomic versioned files, corruption recovery, archive rotation.
 - Performance relative to your own median, optional analytics.

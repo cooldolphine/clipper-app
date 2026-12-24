@@ -103,21 +103,20 @@ export function createApi(state, fetchImpl = (...a) => fetch(...a)) {
     return (d.statuses || []).find((s) => s.context === "progress-" + run.id) || null;
   }
   /** A release file, downloaded with the key (works for private repos). */
-  async function assetBlob(id) {
+  async function assetBlob(id, onProgress, size) {
     const r = await api(repoPath() + "/releases/assets/" + id, { accept: "application/octet-stream" });
     if (!r.ok) throw await fail(r);
-    return r.blob();
-  }
-  /** The small copy made by previews.yml. The contents API allows browsers; release downloads do not. Null if not made yet. */
-  async function previewBlob(tag, file) {
-    const r = await api(repoPath() + "/contents/" + encodeURIComponent(tag) + "/" + encodeURIComponent(file) + "?ref=previews", { accept: "application/vnd.github.raw+json" });
-    if (r.status === 404) return null;
-    if (!r.ok) throw await fail(r);
-    return new Blob([await r.arrayBuffer()], { type: "video/mp4" });
-  }
-  async function makePreviews(tag) {
-    const r = await api(repoPath() + "/actions/workflows/previews.yml/dispatches", { method: "POST", body: { ref: state.branch || "main", inputs: { tag } } });
-    if (r.status !== 204) throw await fail(r);
+    if (!onProgress || !r.body || !r.body.getReader) return r.blob();
+    const total = Number(size) || Number(r.headers && r.headers.get && r.headers.get("content-length")) || 0;
+    const reader = r.body.getReader(), chunks = [];
+    let got = 0;
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      chunks.push(value); got += value.length;
+      onProgress(got, total);
+    }
+    return new Blob(chunks, { type: "video/mp4" });
   }
   async function schedulerRuns() { const d = await getJSON(schedPath() + "/actions/workflows/publish.yml/runs?per_page=3"); return d.workflow_runs || []; }
 
@@ -142,5 +141,5 @@ export function createApi(state, fetchImpl = (...a) => fetch(...a)) {
     return msg;
   }
 
-  return { api, getJSON, fail, readFile, writeFile, updateQueue, readQueue, readStatus, readPerformance, readControl, writeControl, kickScheduler, dispatch, listRuns, cancelRun, release, progressFor, jobFor, assetBlob, previewBlob, makePreviews, schedulerRuns, test, repoPath, schedPath, b64enc, b64dec };
+  return { api, getJSON, fail, readFile, writeFile, updateQueue, readQueue, readStatus, readPerformance, readControl, writeControl, kickScheduler, dispatch, listRuns, cancelRun, release, progressFor, jobFor, assetBlob, schedulerRuns, test, repoPath, schedPath, b64enc, b64dec };
 }
