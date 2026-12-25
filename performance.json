@@ -1,7 +1,7 @@
 {
  "schema_version": 2,
- "updated_at": "2026-12-25T04:51:54.254649+00:00",
- "median_views_per_day": null,
+ "updated_at": "2026-12-25T11:58:04.070181+00:00",
+ "median_views_per_day": 1.43,
  "analytics": false,
  "videos": [
   {
@@ -22,16 +22,16 @@
     "ai_tags": []
    },
    "published_at": "2026-12-25T00:30:00.000Z",
-   "views": 1,
+   "views": 2,
    "likes": 1,
    "comments": 0,
    "duration_s": 59.0,
-   "checked_at": "2026-12-25T04:51:54.254564+00:00",
+   "checked_at": "2026-12-25T11:58:04.070108+00:00",
    "source": "public",
    "age_days": 0.5,
-   "views_per_day": 2.0,
-   "engagement_per_1000": 1000.0,
-   "relative": null
+   "views_per_day": 4.0,
+   "engagement_per_1000": 500.0,
+   "relative": 2.8
   },
   {
    "video_id": "JM-uy0WslyM",
@@ -55,12 +55,12 @@
    "likes": 1,
    "comments": 0,
    "duration_s": 59.0,
-   "checked_at": "2026-12-25T04:51:54.254582+00:00",
+   "checked_at": "2026-12-25T11:58:04.070124+00:00",
    "source": "public",
-   "age_days": 0.72,
-   "views_per_day": 8.33,
+   "age_days": 1.02,
+   "views_per_day": 5.88,
    "engagement_per_1000": 166.67,
-   "relative": null
+   "relative": 4.11
   },
   {
    "video_id": "f2mNW6Wk-SE",
@@ -86,10 +86,10 @@
    "duration_s": 59.0,
    "checked_at": "2026-12-24T23:47:45.465675+00:00",
    "source": "public",
-   "age_days": 1.73,
+   "age_days": 2.03,
    "views_per_day": 0.0,
    "engagement_per_1000": 0.0,
-   "relative": null
+   "relative": 0.0
   },
   {
    "video_id": "mHQZFtMp1X8",
@@ -128,12 +128,12 @@
    "likes": 2,
    "comments": 0,
    "duration_s": 63.0,
-   "checked_at": "2026-12-25T04:51:54.254587+00:00",
+   "checked_at": "2026-12-25T11:58:04.070129+00:00",
    "source": "public",
-   "age_days": 2.5,
-   "views_per_day": 1.6,
+   "age_days": 2.79,
+   "views_per_day": 1.43,
    "engagement_per_1000": 500.0,
-   "relative": null
+   "relative": 1.0
   }
  ]
 }
