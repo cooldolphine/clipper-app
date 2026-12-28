@@ -92,10 +92,28 @@
    "idem": "769208c08204c60c"
   },
   "b979519a-861f-4614-8337-5a60676a7c4b": {
-   "state": "uploading",
-   "started_at": "2026-12-28T08:48:31.846872+00:00",
+   "state": "uploaded",
+   "video_id": "JGrjHWyG3MQ",
+   "url": "https://youtu.be/JGrjHWyG3MQ",
+   "scheduled": true,
+   "publish_at": "2026-12-28T12:30:00.000Z",
    "rev": 1,
-   "attempts": 1,
+   "uploaded_at": "2026-12-28T08:48:39.069731+00:00",
+   "title": "Breathtaking New York Night Skyline View #Shorts",
+   "meta": {
+    "source_title": "Finally New York mein Statue of Liberty dekh liya",
+    "channel": "Dimple Malhan Vlogs",
+    "source": "https://youtu.be/Ee1kWY0WJ0c",
+    "start": 1780,
+    "topics": [],
+    "game": null,
+    "ai_title": "Breathtaking New York Night Skyline View",
+    "ai_titles": [
+     "Breathtaking New York Night Skyline View"
+    ],
+    "ai_description": null,
+    "ai_tags": []
+   },
    "idem": "67f2197da7bf1801"
   }
  }
