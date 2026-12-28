@@ -184,6 +184,46 @@
     "ai_description": null,
     "ai_tags": []
    }
+  },
+  {
+   "id": "2bd04bd8-036c-41d6-9cca-9c048cb1a057",
+   "platform": "youtube",
+   "repo": "cooldolphine/auto-clipper",
+   "run": 52,
+   "file": "Ee1kWY0WJ0c_clip_03.mp4",
+   "title": "Stunning View From Top Of New York Skyscraper #Shorts",
+   "description": "Stunning View From Top Of New York Skyscraper\n\nWatch the full video: https://youtu.be/Ee1kWY0WJ0c?t=784s\nOriginal video by Dimple Malhan Vlogs\n\n#Finally #York #Shorts #Gaming #vlogs #DimpleMalhanVlogs #fukrainsaan #newyork #indian",
+   "tags": [
+    "Finally",
+    "York",
+    "mein",
+    "Statue",
+    "Liberty",
+    "dekh",
+    "liya",
+    "Dimple Malhan Vlogs",
+    "Shorts",
+    "Gaming",
+    "Gameplay",
+    "Funny moments",
+    "Highlights"
+   ],
+   "when": "2026-12-29T00:30:00.000Z",
+   "rev": 1,
+   "meta": {
+    "source_title": "Finally New York mein Statue of Liberty dekh liya",
+    "channel": "Dimple Malhan Vlogs",
+    "source": "https://youtu.be/Ee1kWY0WJ0c",
+    "start": 784,
+    "topics": [],
+    "game": null,
+    "ai_title": "Stunning View From Top Of New York Skyscraper",
+    "ai_titles": [
+     "Stunning View From Top Of New York Skyscraper"
+    ],
+    "ai_description": null,
+    "ai_tags": []
+   }
   }
  ]
 }
