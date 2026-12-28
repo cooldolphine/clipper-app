@@ -117,10 +117,28 @@
    "idem": "67f2197da7bf1801"
   },
   "2bd04bd8-036c-41d6-9cca-9c048cb1a057": {
-   "state": "uploading",
-   "started_at": "2026-12-28T08:50:41.154140+00:00",
+   "state": "uploaded",
+   "video_id": "J1ydfO46XyI",
+   "url": "https://youtu.be/J1ydfO46XyI",
+   "scheduled": true,
+   "publish_at": "2026-12-29T00:30:00.000Z",
    "rev": 1,
-   "attempts": 1,
+   "uploaded_at": "2026-12-28T08:50:45.373564+00:00",
+   "title": "Stunning View From Top Of New York Skyscraper #Shorts",
+   "meta": {
+    "source_title": "Finally New York mein Statue of Liberty dekh liya",
+    "channel": "Dimple Malhan Vlogs",
+    "source": "https://youtu.be/Ee1kWY0WJ0c",
+    "start": 784,
+    "topics": [],
+    "game": null,
+    "ai_title": "Stunning View From Top Of New York Skyscraper",
+    "ai_titles": [
+     "Stunning View From Top Of New York Skyscraper"
+    ],
+    "ai_description": null,
+    "ai_tags": []
+   },
    "idem": "ecdd950c7f5a18fa"
   }
  }
