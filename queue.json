@@ -144,6 +144,46 @@
     "ai_description": null,
     "ai_tags": []
    }
+  },
+  {
+   "id": "b979519a-861f-4614-8337-5a60676a7c4b",
+   "platform": "youtube",
+   "repo": "cooldolphine/auto-clipper",
+   "run": 52,
+   "file": "Ee1kWY0WJ0c_clip_08.mp4",
+   "title": "Breathtaking New York Night Skyline View #Shorts",
+   "description": "Breathtaking New York Night Skyline View\n\nWatch the full video: https://youtu.be/Ee1kWY0WJ0c?t=1780s\nOriginal video by Dimple Malhan Vlogs\n\n#Finally #York #Shorts #Gaming",
+   "tags": [
+    "Finally",
+    "York",
+    "mein",
+    "Statue",
+    "Liberty",
+    "dekh",
+    "liya",
+    "Dimple Malhan Vlogs",
+    "Shorts",
+    "Gaming",
+    "Gameplay",
+    "Funny moments",
+    "Highlights"
+   ],
+   "when": "2026-12-28T12:30:00.000Z",
+   "rev": 1,
+   "meta": {
+    "source_title": "Finally New York mein Statue of Liberty dekh liya",
+    "channel": "Dimple Malhan Vlogs",
+    "source": "https://youtu.be/Ee1kWY0WJ0c",
+    "start": 1780,
+    "topics": [],
+    "game": null,
+    "ai_title": "Breathtaking New York Night Skyline View",
+    "ai_titles": [
+     "Breathtaking New York Night Skyline View"
+    ],
+    "ai_description": null,
+    "ai_tags": []
+   }
   }
  ]
 }
