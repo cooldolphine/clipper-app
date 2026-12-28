@@ -115,6 +115,13 @@
     "ai_tags": []
    },
    "idem": "67f2197da7bf1801"
+  },
+  "2bd04bd8-036c-41d6-9cca-9c048cb1a057": {
+   "state": "uploading",
+   "started_at": "2026-12-28T08:50:41.154140+00:00",
+   "rev": 1,
+   "attempts": 1,
+   "idem": "ecdd950c7f5a18fa"
   }
  }
 }
