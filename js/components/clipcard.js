@@ -22,6 +22,7 @@ export function clipCardHtml(clip, i, { blob, mode, directUrl, hasPreview, ghUrl
   const why = (q && q.why) || clip.reason || "";
   const chips = [clip.layout ? "Layout: " + ({ stack: "face on top", face: "follows the face", blur: "whole frame", center: "center crop" }[clip.layout] || clip.layout) : "",
     clip.game || "", clip.captions && clip.captions.english ? "English subtitles" : "", q && q.fixed ? "auto-repaired" : ""].filter(Boolean);
+  const warns = ((clip.publish && clip.publish.warnings) || []).map((w) => "⚠ " + w);
   const warn = q && q.below_bar ? '<div class="warnbox">Below your quality bar. It was kept because nothing else passed.</div>' : "";
   const issues = q && q.issues && q.issues.length ? `<p class="meta">Notes: ${esc(q.issues.join("; "))}</p>` : "";
   const strip = clip.source_duration ? `<div class="strip" title="Where in the source video"><i style="left:${(clip.start / clip.source_duration) * 100}%;width:${Math.max(0.5, ((clip.end - clip.start) / clip.source_duration) * 100)}%"></i></div>` : "";
@@ -29,7 +30,7 @@ export function clipCardHtml(clip, i, { blob, mode, directUrl, hasPreview, ghUrl
     <div class="top"><div><div class="name">${esc(bestTitle(clip))}</div><div class="meta">${Math.round(clip.length)} s · from ${mmss(clip.start)}</div></div>
       ${score != null ? `<div class="score ${qualityClass(score)}" title="Quality score">${Math.round(score)}</div>` : ""}</div>
     ${why ? `<p class="why">${esc(why)}</p>` : ""}${warn}
-    <div class="chips">${chips.map((c) => `<span class="chip">${esc(c)}</span>`).join("")}</div>
+    <div class="chips">${chips.map((c) => `<span class="chip">${esc(c)}</span>`).join("")}${warns.map((c) => `<span class="chip warn">${esc(c)}</span>`).join("")}</div>
     ${player(mode, blob, directUrl, hasPreview, ghUrl)}
     ${note ? `<p class="bad-text">${esc(note)}</p>` : ""}
     ${strip}${issues}

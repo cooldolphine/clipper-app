@@ -12,7 +12,7 @@ export const ENUMS = {
   facecam: ["auto", "tl", "tr", "bl", "br", "none"], punch: ["on", "off"], emoji: ["on", "off"], broll: ["off", "auto"],
   transitions: ["off", "fade", "flash", "slide", "wipe", "zoom", "circle", "mix"], captions: ["karaoke", "classic", "off"],
   hook: ["auto", "off"], audio: ["on", "off"], cut_silence: ["on", "off"], comments: ["on", "off"],
-  effects: ["conservative", "energetic", "minimal"],
+  effects: ["conservative", "energetic", "minimal"], metadata: ["on", "off"], trends: ["on", "off"],
 };
 export const RANGES = { min_score: [30, 90], height: [720, 1440], candidates: [1, 6], caption_margin: [60, 600], facecam_size: [0.1, 0.5], budget_minutes: [30, 280] };
 

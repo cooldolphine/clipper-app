@@ -1,5 +1,5 @@
 import { esc, when } from "../format.js";
-import { titleSuggestions, draftTags, draftDesc, parseTags, tagsLen } from "../drafts.js";
+import { titleSuggestions, packageTitles, draftTags, draftDesc, parseTags, tagsLen } from "../drafts.js";
 import { bestTitle } from "./clipcard.js";
 
 const pad = (n) => String(n).padStart(2, "0");
@@ -43,20 +43,26 @@ export function improveChanges(sheet, clip) {
 export function batchSheetHtml(rows, conflicts) {
   const r = rows.map((x, i) => `<section class="panel" data-i="${i}">
       <label>Title <span class="count" data-count="t">${x.title.length}/100</span></label><input data-f="title" value="${esc(x.title)}" maxlength="100">
+      ${x.alts && x.alts.length > 1 ? `<p class="hint">The AI's other ideas, best first. Tap one to use it:</p><div class="chips">${x.alts.map((t, j) => `<button type="button" class="chip altbtn" data-alt="${j}">${esc(t.text)}<span class="meta"> · ${esc(t.why || "")}</span></button>`).join("")}</div>` : ""}
+      ${x.warnings && x.warnings.length ? `<div class="warnbox">The AI noticed: ${esc(x.warnings.join(", "))}. Check before posting.</div>` : ""}
+      ${x.concept ? `<p class="hint">About: ${esc(x.concept)}</p>` : ""}
       <label>Publish at</label><input data-f="when" type="datetime-local" value="${toLocalInput(x.when)}">
       ${conflicts[i] ? `<div class="warnbox">Another post is within 90 minutes of this time.</div>` : ""}
       <details><summary>Description and tags</summary><label>Description</label><textarea data-f="description" rows="6">${esc(x.description)}</textarea>
-      <label>Tags</label><input data-f="tags" value="${esc(x.tags.join(", "))}"></details></section>`).join("");
+      <label>Tags</label><input data-f="tags" value="${esc(x.tags.join(", "))}">
+      ${x.pinned_comment ? `<label>Pinned comment (copy it and pin it yourself after the upload)</label><textarea data-f="pinned_comment" rows="2">${esc(x.pinned_comment)}</textarea><button type="button" class="small" data-act="copy" data-text="${esc(x.pinned_comment)}">Copy</button>` : ""}</details></section>`).join("");
   return `<main><button class="small" data-act="close">‹ Back</button><h1>Schedule ${rows.length} clip${rows.length > 1 ? "s" : ""}</h1>
     <p class="lead">Times come from your posting times in Setup, skipping slots that are taken. Nothing is public before its time.</p>${r}
     <button class="primary" data-act="save">Schedule all</button></main>`;
 }
 
 export function rowFor(clip, tag, repo, runNumber, when_) {
-  const meta = { source_title: clip.source_title, channel: clip.channel, source: clip.source, start: clip.start, topics: clip.topics || [], game: clip.game, ai_title: clip.ai_title, ai_titles: clip.ai_titles, ai_description: clip.ai_description, ai_tags: clip.ai_tags };
+  const meta = { source_title: clip.source_title, channel: clip.channel, source: clip.source, start: clip.start, topics: clip.topics || [], game: clip.game, ai_title: clip.ai_title, ai_titles: clip.ai_titles, ai_description: clip.ai_description, ai_tags: clip.ai_tags, publish: clip.publish };
   const title = titleSuggestions(meta)[0];
   const tags = draftTags(meta);
-  return { clip, title, when: when_, tags, description: draftDesc(meta, title, tags), repo, run: runNumber, meta };
+  const pkg = clip.publish || {};
+  return { clip, title, when: when_, tags, description: draftDesc(meta, title, tags), repo, run: runNumber, meta, alts: packageTitles(meta), pinned_comment: pkg.pinned_comment || "",
+    warnings: pkg.warnings || [], concept: pkg.concept || "" };
 }
 
 export function postSheetHtml(it) {

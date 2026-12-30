@@ -20,7 +20,12 @@ export function fit(pre, base, suf, max = 100) {
   return pre + base + suf;
 }
 
+/** The AI's ranked titles with the reason for each, when the clip has a publishing package. */
+export const packageTitles = (m) => (m.publish && Array.isArray(m.publish.titles) ? m.publish.titles.filter((t) => t && t.text) : []);
+
 export function titleSuggestions(m) {
+  const pkg = packageTitles(m);
+  if (pkg.length) return pkg.map((t) => t.text);   // already checked and shaped by the clipper: no suffix added
   const base = cleanTitle(m.source_title, m.topics), ch = String(m.channel || "").trim();
   const out = [fit("", base, " | Best Moment #Shorts"), fit("This Moment in ", base, " Is Wild #Shorts"), fit("", ch ? ch + " - " + base : base, " | Funniest Part #Shorts")];
   const ait = m.ai_titles && m.ai_titles.length ? m.ai_titles : m.ai_title ? [m.ai_title] : [];
@@ -40,6 +45,7 @@ export function words(t) {
 export const tagsLen = (list) => list.reduce((n, t) => n + t.length + (t.indexOf(" ") >= 0 ? 2 : 0) + 1, 0);
 
 export function draftTags(m) {
+  if (m.publish && Array.isArray(m.ai_tags) && m.ai_tags.length) return m.ai_tags;
   const list = [];
   (m.ai_tags || []).forEach((t) => list.push(String(t)));
   if (m.game) list.push(m.game);
@@ -58,6 +64,7 @@ export function sourceLink(m) {
 }
 
 export function draftDesc(m, title, tags) {
+  if (m.publish && m.ai_description) return m.ai_description;   // hook, summary, credit, link and hashtags are already in it
   const hook = title.replace(/\s*#Shorts\s*$/i, "").trim(), link = sourceLink(m);
   const pool = (m.game ? [m.game] : []).concat((m.topics || []).map(cap)).concat(tags).filter((t) => t !== "Shorts" && t !== "Gaming" && t !== "Gameplay");
   const seen = {}; let hs = [];

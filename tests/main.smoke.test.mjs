@@ -25,7 +25,7 @@ store["clipdesk.v2"] = JSON.stringify({ version: 2, owner: "me", repo: "auto-cli
 const b64 = (o) => Buffer.from(JSON.stringify(o)).toString("base64");
 const clips = [
   { file: "a_clip_01.mp4", length: 40, start: 100, end: 140, source_duration: 3600, source: "https://youtu.be/aaaaaaaaaaa", source_title: "GTA stream", channel: "C", ai_titles: ["Weak one"], quality: { overall: 62, verdict: "post", why: "Okay", issues: [] }, recipe: { source: "https://youtu.be/aaaaaaaaaaa", start: 100, end: 140 } },
-  { file: "a_clip_02.mp4", length: 55, start: 900, end: 955, source_duration: 3600, source: "https://youtu.be/aaaaaaaaaaa", source_title: "GTA stream", channel: "C", ai_titles: ["Best one"], quality: { overall: 91, verdict: "post", why: "Strong reaction in the first 2 seconds", issues: [] }, preview: "a_clip_02_preview.mp4", caption_lines: [{ t0: 0, t1: 2, text: "arre bhai" }], recipe: { source: "https://youtu.be/aaaaaaaaaaa", start: 900, end: 955 } },
+  { file: "a_clip_02.mp4", length: 55, start: 900, end: 955, source_duration: 3600, source: "https://youtu.be/aaaaaaaaaaa", source_title: "GTA stream", channel: "C", ai_titles: ["Best one"], publish: { source: "ai", concept: "A funny thing happens.", titles: [{ text: "Best one", why: "plain" }, { text: "Why Did It Happen?", why: "question" }], pinned_comment: "Which part was best?", warnings: ["strong language"] }, ai_description: "Hook line.\n\nOriginal video by C\n\n#GTA6 #Shorts", ai_tags: ["gta 6", "funny"], quality: { overall: 91, verdict: "post", why: "Strong reaction in the first 2 seconds", issues: [] }, preview: "a_clip_02_preview.mp4", caption_lines: [{ t0: 0, t1: 2, text: "arre bhai" }], recipe: { source: "https://youtu.be/aaaaaaaaaaa", start: 900, end: 955 } },
 ];
 const calls = [];
 const json = (status, body) => ({ status, ok: status >= 200 && status < 300, json: async () => body });
@@ -84,10 +84,18 @@ test("Reviewing a run ranks the clips, approving and scheduling writes the queue
   pressIn(els.view.child, "batch", null);
   await flush();
   assert.match(els.sheet.innerHTML, /Schedule 1 clip/);
-  assert.match(els.sheet.innerHTML, /Best one #Shorts/);
+  assert.match(els.sheet.innerHTML, /value="Best one"/);                          // the AI's own title: no suffix added
+  assert.match(els.sheet.innerHTML, /Why Did It Happen\?/);                       // the other ideas are offered
+  assert.match(els.sheet.innerHTML, /The AI noticed: strong language/);
+  assert.match(els.sheet.innerHTML, /Which part was best\?/);
   // save from the sheet
-  const fields = { title: { value: "Best one #Shorts" }, when: { value: "2026-12-05T18:00" }, description: { value: "d" }, tags: { value: "GTA 6, funny" } };
-  const sec = { querySelector: (sel) => fields[/data-f="(\w+)"/.exec(sel)[1]] };
+  const fields = { title: { value: "Best one" }, when: { value: "2026-12-05T18:00" }, description: { value: "d" }, tags: { value: "GTA 6, funny" }, pinned_comment: { value: "Which part was best?" } };
+  const count = { textContent: "" };
+  const sec = { dataset: { i: "0" }, querySelector: (sel) => (sel === "[data-count]" ? count : fields[/data-f="(\w+)"/.exec(sel)[1]]) };
+  const altBtn = { dataset: { alt: "1" }, closest: () => sec };
+  els.sheet.fire("click", { target: { closest: (sel) => (sel === ".altbtn" ? altBtn : null) } });     // tap the second idea
+  assert.equal(fields.title.value, "Why Did It Happen?");
+  assert.equal(count.textContent, "18/100");
   els.sheet.querySelectorAll = (sel) => (sel.startsWith("section[data-i]") ? [sec] : []);
   els.sheet.fire("click", { target: { closest: (sel) => (sel.includes("save") ? {} : null) } });
   await flush(); await flush();
@@ -96,7 +104,8 @@ test("Reviewing a run ranks the clips, approving and scheduling writes the queue
   const written = JSON.parse(Buffer.from(put.body.content, "base64").toString());
   assert.equal(written.schema_version, 2);
   const it = written.items[0];
-  assert.deepEqual([it.platform, it.repo, it.run, it.file, it.title, it.rev], ["youtube", "me/auto-clipper", 4, "a_clip_02.mp4", "Best one #Shorts", 1]);
+  assert.deepEqual([it.platform, it.repo, it.run, it.file, it.title, it.rev], ["youtube", "me/auto-clipper", 4, "a_clip_02.mp4", "Why Did It Happen?", 1]);
+  assert.equal(it.pinned_comment, "Which part was best?");
   assert.deepEqual(it.tags, ["GTA 6", "funny"]);
   assert.equal(it.when, new Date("2026-12-05T18:00").toISOString());
   assert.ok(calls.some((c) => /workflows\/publish\.yml\/dispatches/.test(c.url)));    // the scheduler was kicked

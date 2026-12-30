@@ -119,6 +119,32 @@ test("Review buttons call the right action for the right clip", () => {
   assert.deepEqual(ctx.log.calls.map((c) => c.slice(0, 2)), [["toggleApprove", 1], ["openImprove", 1], ["reject", 1], ["openBatch"], ["undoReject", 2]].map((x) => x.slice(0, 2)));
 });
 
+test("the batch sheet offers the AI's other titles, warnings and a copyable pinned comment", () => {
+  const clip = { file: "x_clip_01.mp4", source_title: "GTA stream", channel: "C", source: "https://youtu.be/abc", start: 10, ai_description: "Hook.", ai_tags: ["gta 6"],
+    publish: { concept: "A car flies.", titles: [{ text: "Car Flies Away", why: "plain" }, { text: "Why Did It Fly?", why: "question" }], pinned_comment: "Which glitch is best?", warnings: ["copyrighted music"] } };
+  const row = rowFor(clip, "run-9", "me/r", 9, new Date(2026, 11, 5, 18, 0));
+  assert.equal(row.title, "Car Flies Away");
+  assert.equal(row.alts.length, 2);
+  const h = batchSheetHtml([row], [false]);
+  assert.match(h, /data-alt="1"[^>]*>Why Did It Fly\?/);
+  assert.match(h, /The AI noticed: copyrighted music/);
+  assert.match(h, /A car flies\./);
+  assert.match(h, /data-act="copy" data-text="Which glitch is best\?"/);
+  assert.match(h, /data-f="pinned_comment"/);
+  const card = review.html({ state: defaults(), data: { runs: [], review: { tag: "run-9", clips: [{ ...clip, length: 30, start: 1, end: 31, quality: { overall: 80, verdict: "post", issues: [] } }], assets: {} }, blobs: {}, notes: {}, previews: new Set(), repoPublic: false } });
+  assert.match(card, /⚠ copyrighted music/);                                         // the warning is on the review card too
+});
+
+test("Posts keeps the pinned comment with a copy button", () => {
+  const h = posts.html({ state: defaults(), data: { queue: [{ id: "a", title: "One", rev: 1, pinned_comment: "Which one?" }], status: {}, control: {} } });
+  assert.match(h, /Pinned comment/); assert.match(h, /data-act="copy" data-text="Which one\?"/);
+});
+
+test("the new publishing settings are in Advanced", () => {
+  const h = advanced.html({ state: defaults() });
+  assert.match(h, /AI writes them from the finished clip/); assert.match(h, /Use what is popular on YouTube today/);
+});
+
 test("Posts warns when the scheduler itself is failing", () => {
   const s = defaults();
   const base = { queue: [{ id: "a", title: "One", rev: 1 }], status: {}, control: {} };

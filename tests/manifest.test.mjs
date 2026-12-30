@@ -28,6 +28,12 @@ test("only the Custom preset sends overrides, and bad ones are dropped", () => {
   assert.deepEqual(custom.overrides, { framing: "blur", min_score: 70, caption_script: "roman", english: "on" });
 });
 
+test("the publishing settings are accepted for Custom and match the engine", () => {
+  const m = buildManifest({ mode: "links", urls: "https://youtu.be/aaaaaaaaaaa", preset: "custom", overrides: { metadata: "off", trends: "off", effects: "minimal" } });
+  assert.deepEqual(m.overrides, { metadata: "off", trends: "off", effects: "minimal" });
+  assert.deepEqual(cleanOverrides({ metadata: "maybe" }), {});
+});
+
 test("bad input is explained", () => {
   const m = buildManifest({ mode: "links", urls: "not-a-link", preset: "auto", clips: 99, language: "xx", length: { mode: "custom", seconds: 120 } });
   const e = validateManifest(m).errors.join(" | ");

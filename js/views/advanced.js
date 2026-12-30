@@ -21,6 +21,9 @@ export const GROUPS = [
     { key: "quality_gate", label: "Drop clips below the bar", options: opts([["on", "On"], ["off", "Off"]]) },
     { key: "repair", label: "One automatic repair", options: opts([["on", "On"], ["off", "Off"]]) },
     { key: "min_score", label: "Lowest quality to keep (30 to 90)", number: [30, 90] } ] },
+  { title: "Titles, description and tags", fields: [
+    { key: "metadata", label: "AI writes them from the finished clip", options: opts([["on", "On"], ["off", "Off"]]) },
+    { key: "trends", label: "Use what is popular on YouTube today", options: opts([["on", "On"], ["off", "Off"]]) } ] },
   { title: "Sound and source", fields: [
     { key: "audio", label: "Clean audio", options: opts([["on", "On"], ["off", "Off"]]) },
     { key: "cut_silence", label: "Cut out silence", options: opts([["on", "On"], ["off", "Off"]]) },

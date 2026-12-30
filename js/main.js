@@ -169,13 +169,25 @@ const actions = {
     const conflicts = rows.map((r) => findConflicts(r.when.toISOString(), queue).length > 0);
     openSheet(batchSheetHtml(rows, conflicts), (s) => {
       s.addEventListener("input", (e) => { const c = e.target.closest("[data-i]"); if (c && e.target.dataset.f === "title") c.querySelector("[data-count]").textContent = e.target.value.length + "/100"; });
+      s.addEventListener("click", (e) => {
+        const alt = e.target.closest && e.target.closest(".altbtn");
+        if (alt) {
+          const sec = alt.closest("[data-i]"), j = Number(alt.dataset.alt), row = rows[Number(sec.dataset.i)];
+          const input = sec.querySelector('[data-f="title"]');
+          input.value = row.alts[j].text;
+          sec.querySelector("[data-count]").textContent = input.value.length + "/100";
+        }
+        const cp = e.target.closest && e.target.closest("[data-act='copy']");
+        if (cp) actions.copyText(cp.dataset.text);
+      });
       s.addEventListener("click", guard(async (e) => {
         if (!e.target.closest("[data-act='save']")) return;
         const items = [...s.querySelectorAll("section[data-i]")].map((sec, i) => {
           const f = (n) => sec.querySelector(`[data-f="${n}"]`).value;
           const w = f("when");
           return { id: newId(), platform: "youtube", repo: rows[i].repo, run: rows[i].run, file: rows[i].clip.file, title: f("title").trim().slice(0, 100), description: f("description"),
-            tags: parseTags(f("tags")), when: w ? new Date(w).toISOString() : null, rev: 1, meta: rows[i].meta };
+            tags: parseTags(f("tags")), when: w ? new Date(w).toISOString() : null, rev: 1, meta: rows[i].meta,
+            pinned_comment: (sec.querySelector('[data-f="pinned_comment"]') || { value: "" }).value.trim() };
         });
         if (items.some((x) => !x.title)) { toast("Every clip needs a title."); return; }
         await api.updateQueue((q) => q.concat(items));
@@ -187,6 +199,9 @@ const actions = {
         render();
       }));
     });
+  }),
+  copyText: guard(async (text) => {
+    try { await navigator.clipboard.writeText(text); toast("Copied."); } catch (e) { toast("Could not copy here. Press and hold the text to copy it."); }
   }),
   uploadNow: guard(async () => { toast((await api.kickScheduler()) ? "Started. It uploads within a minute or two." : "Could not start it. It uploads within 15 minutes anyway."); }),
   saveControl: guard(async (paused, limit) => { await api.writeControl({ paused, daily_limit: limit }); data.control = (await api.readControl()).data; toast(paused ? "Uploads are paused." : "Saved."); render(); }),

@@ -37,6 +37,7 @@ The **phone app and upload scheduler** for [`auto-clipper`](../auto-clipper). On
 **Review.** Pick a finished run. Clips appear **best first**, each with a preview, a suggested title, the length, a **quality score**, and one line explaining it ("Strong reaction in the first 2 seconds"). Tap the big **▶ Play preview**: the app downloads a small copy of the clip (a few MB) and plays it right there. Three decisions: **Approve**, **Improve**, **Reject** (with Undo). **Download full quality** is a normal link: it opens GitHub (where you are signed in) and the browser saves the real clip. Any error is written on the card. *Why a link and not a button inside the app:* a web page is not allowed to download private release files from GitHub (the browser blocks it with "Failed to fetch"), so the small previews live on a `previews` branch that the app may read, and the full clip is fetched by the browser itself. If your clipper repo is **public**, the app plays and downloads the clip straight from its release link and no preview is needed. A bar at the bottom schedules all approved clips at once.
 
 - **Improve** lists concrete fixes: start later or earlier, end earlier or later, wrong crop (whole frame, follow the face, face on top), captions are wrong, captions cover the subject, **edit the caption words yourself**, too slow, too many effects, remove the headline. It remakes just that clip from the original video; the first version stays in its run. Clips made by an older version have no saved recipe and cannot be improved.
+- **Titles and descriptions** come from an AI that watched the finished clip: the first title is prefilled, the other four ideas (with the reason for each) are one tap away, the description already has the hook, credit, link and hashtags, and warnings (copyrighted music, strong language) show on the card and the sheet. The **pinned comment** has a Copy button (the app cannot post comments for you; pin it yourself after the upload).
 - **Batch scheduling** suggests the next free slots from your posting times (Setup), keeps posts 90 minutes apart, warns about clashes, and lets you edit each title, description, tags and time before saving.
 
 **Posts.** Everything scheduled, in plain states: *Waiting to upload, Uploading, Scheduled on YouTube, Published, Failed, Check YouTube Studio*, with views, likes, "how many times your usual" and average % watched when known. **Upload now, Edit, Retry, Remove.** A **Safety** card holds the pause switch and the daily limit.
@@ -224,7 +225,10 @@ Replace the app files (`index.html`, `styles.css`, `js/`, `package.json`, `tests
 
 ## Changelog
 
-**Latest (previews that work in a browser)**
+**Latest (publishing package)**
+- Titles, description, tags and a pinned comment written by an AI that watched the finished clip, with alternative titles, warnings and Copy buttons.
+
+**Previews that work in a browser**
 - A web page cannot download private release files ("Failed to fetch"), so previews are read from a `previews` branch through the contents API; the full-quality clip is a normal GitHub link. A public repo plays and downloads directly.
 
 **Product audit**

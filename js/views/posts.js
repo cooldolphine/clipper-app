@@ -20,6 +20,7 @@ export function html({ state, data }) {
     return `<section class="panel" data-id="${esc(it.id)}">
       <div class="top"><div class="name">${esc(it.title)}</div><span class="badge ${ps.cls}">${ps.label}</span></div>
       <div class="meta">${it.when ? "Publishes " + esc(when(it.when)) : "As soon as it uploads"}</div>${stats}
+      ${it.pinned_comment ? `<details><summary>Pinned comment</summary><p>${esc(it.pinned_comment)}</p><button class="small" data-act="copy" data-text="${esc(it.pinned_comment)}">Copy</button></details>` : ""}
       ${ps.note ? `<p class="${ps.key === "check" ? "warnbox" : "bad-text"}">${esc(ps.note)}</p>` : ""}
       <div class="actions">
         ${s && s.url ? `<a class="btn small" href="${esc(s.url)}" target="_blank" rel="noopener">Open on YouTube</a>` : ""}
@@ -38,6 +39,7 @@ export function bind(root, ctx) {
     const sec = b.closest("[data-id]"), id = sec && sec.dataset.id, a = b.dataset.act;
     if (a === "savecontrol") ctx.actions.saveControl(root.querySelector("#paused").checked, root.querySelector("#dlimit").value);
     else if (a === "now") ctx.actions.uploadNow();
+    else if (a === "copy") ctx.actions.copyText(b.dataset.text);
     else if (a === "retry") ctx.actions.retryPost(id);
     else if (a === "edit") ctx.actions.editPost(id);
     else if (a === "remove") ctx.actions.removePost(id);
