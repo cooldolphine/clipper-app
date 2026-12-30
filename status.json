@@ -142,10 +142,28 @@
    "idem": "ecdd950c7f5a18fa"
   },
   "69598a3b-e3ba-40d2-b281-daaa08e95b60": {
-   "state": "uploading",
-   "started_at": "2026-12-30T07:35:14.142632+00:00",
+   "state": "uploaded",
+   "video_id": "jjL_FlXsIV0",
+   "url": "https://youtu.be/jjL_FlXsIV0",
+   "scheduled": true,
+   "publish_at": "2026-12-30T12:30:00.000Z",
    "rev": 1,
-   "attempts": 1,
+   "uploaded_at": "2026-12-30T07:35:26.460908+00:00",
+   "title": "Seeing The Statue Of Liberty Up Close #Shorts",
+   "meta": {
+    "source_title": "Finally New York mein Statue of Liberty dekh liya",
+    "channel": "Dimple Malhan Vlogs",
+    "source": "https://youtu.be/Ee1kWY0WJ0c",
+    "start": 1328,
+    "topics": [],
+    "game": null,
+    "ai_title": "Seeing The Statue Of Liberty Up Close",
+    "ai_titles": [
+     "Seeing The Statue Of Liberty Up Close"
+    ],
+    "ai_description": null,
+    "ai_tags": []
+   },
    "idem": "37157184b61081fa"
   }
  }
