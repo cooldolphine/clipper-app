@@ -1,7 +1,7 @@
 {
  "schema_version": 2,
- "updated_at": "2026-12-29T23:52:16.083271+00:00",
- "median_views_per_day": 0.55,
+ "updated_at": "2026-12-30T05:12:33.177425+00:00",
+ "median_views_per_day": 0.96,
  "analytics": false,
  "videos": [
   {
@@ -26,12 +26,12 @@
    "likes": 1,
    "comments": 0,
    "duration_s": 46.0,
-   "checked_at": "2026-12-29T23:52:16.083174+00:00",
+   "checked_at": "2026-12-30T05:12:33.177331+00:00",
    "source": "public",
-   "age_days": 0.97,
-   "views_per_day": 4.12,
+   "age_days": 1.2,
+   "views_per_day": 3.33,
    "engagement_per_1000": 250.0,
-   "relative": 7.49
+   "relative": 3.47
   },
   {
    "video_id": "JGrjHWyG3MQ",
@@ -55,12 +55,12 @@
    "likes": 1,
    "comments": 0,
    "duration_s": 45.0,
-   "checked_at": "2026-12-29T23:52:16.083192+00:00",
+   "checked_at": "2026-12-30T05:12:33.177348+00:00",
    "source": "public",
-   "age_days": 1.47,
-   "views_per_day": 2.72,
+   "age_days": 1.7,
+   "views_per_day": 2.35,
    "engagement_per_1000": 250.0,
-   "relative": 4.95
+   "relative": 2.45
   },
   {
    "video_id": "G5TaPQ2BJdU",
@@ -84,12 +84,12 @@
    "likes": 1,
    "comments": 0,
    "duration_s": 59.0,
-   "checked_at": "2026-12-29T23:52:16.083201+00:00",
+   "checked_at": "2026-12-30T05:12:33.177356+00:00",
    "source": "public",
-   "age_days": 4.97,
-   "views_per_day": 0.4,
+   "age_days": 5.2,
+   "views_per_day": 0.38,
    "engagement_per_1000": 500.0,
-   "relative": 0.73
+   "relative": 0.4
   },
   {
    "video_id": "JM-uy0WslyM",
@@ -113,12 +113,12 @@
    "likes": 1,
    "comments": 0,
    "duration_s": 59.0,
-   "checked_at": "2026-12-29T23:52:16.083204+00:00",
+   "checked_at": "2026-12-30T05:12:33.177360+00:00",
    "source": "public",
-   "age_days": 5.52,
-   "views_per_day": 1.45,
+   "age_days": 5.74,
+   "views_per_day": 1.39,
    "engagement_per_1000": 125.0,
-   "relative": 2.64
+   "relative": 1.45
   },
   {
    "video_id": "f2mNW6Wk-SE",
@@ -144,7 +144,7 @@
    "duration_s": 59.0,
    "checked_at": "2026-12-24T23:47:45.465675+00:00",
    "source": "public",
-   "age_days": 6.52,
+   "age_days": 6.75,
    "views_per_day": 0.0,
    "engagement_per_1000": 0.0,
    "relative": 0.0
@@ -186,12 +186,12 @@
    "likes": 2,
    "comments": 0,
    "duration_s": 63.0,
-   "checked_at": "2026-12-29T23:52:16.083207+00:00",
+   "checked_at": "2026-12-30T05:12:33.177363+00:00",
    "source": "public",
-   "age_days": 7.29,
-   "views_per_day": 0.55,
+   "age_days": 7.51,
+   "views_per_day": 0.53,
    "engagement_per_1000": 500.0,
-   "relative": 1.0
+   "relative": 0.55
   }
  ]
 }
